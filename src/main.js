@@ -552,6 +552,12 @@ function renderWorkspace() {
     </div>`;
 }
 
+function parseDocCodeOrder(docCode) {
+  const m = String(docCode || '').replace(/^บค\./, '').trim().match(/^(\d+)\s*\/\s*(\d{4})$/);
+  if (!m) return [9999, 999999];
+  return [Number(m[2]), Number(m[1])];
+}
+
 function renderHistoryView() {
   const groups = new Map();
   for (const d of state.documents) {
@@ -559,7 +565,17 @@ function renderHistoryView() {
     if (!groups.has(p)) groups.set(p, []);
     groups.get(p).push(d);
   }
-  const periods = Array.from(groups.keys()).sort((a, b) => b - a);
+  // Sort periods ascending (งวดที่ 1, งวดที่ 2, ...) and rows ascending by เลข บค. (001 -> 010)
+  const periods = Array.from(groups.keys()).sort((a, b) => a - b);
+  for (const p of periods) {
+    groups.get(p).sort((a, b) => {
+      const [ya, na] = parseDocCodeOrder(a.doc_code);
+      const [yb, nb] = parseDocCodeOrder(b.doc_code);
+      if (ya !== yb) return ya - yb;
+      if (na !== nb) return na - nb;
+      return a.day - b.day;
+    });
+  }
   const isDirector = state.role === 'director';
 
   return `
@@ -594,7 +610,7 @@ function renderHistoryView() {
                   </div>
                   <table class="data-table">
                     <thead>
-                      <tr><th>วันที่</th><th>เลข บค.</th><th>ชื่อเมนูอาหาร (เต็ม)</th><th>นักเรียน</th><th>ยอดเงิน</th><th>สถานะ ผอ.</th><th>ไฟล์ / จัดการ</th></tr>
+                      <tr><th>เลข บค.</th><th>วันที่</th><th>ชื่อเมนูอาหาร (เต็ม)</th><th>นักเรียน</th><th>ยอดเงิน</th><th>สถานะ ผอ.</th><th>ไฟล์ / จัดการ</th></tr>
                     </thead>
                     <tbody>
                       ${recs
@@ -602,8 +618,8 @@ function renderHistoryView() {
                           const { headline, subLines } = formatMenuDisplayLines(r.menu);
                           return `
                         <tr>
-                          <td style="white-space:nowrap;">${r.day} ${esc(r.month)} ${r.year}</td>
                           <td style="white-space:nowrap;"><b>บค.${esc(r.doc_code)}</b></td>
+                          <td style="white-space:nowrap;">${r.day} ${esc(r.month)} ${r.year}</td>
                           <td><b>${esc(headline)}</b>${subLines.length ? `<br/><span style="color:var(--muted);font-size:12px;">${subLines.map(esc).join(' • ')}</span>` : ''}</td>
                           <td style="white-space:nowrap;">${r.students} คน</td>
                           <td style="white-space:nowrap;"><b>${formatMoney(r.total)}</b></td>
@@ -805,6 +821,38 @@ function render() {
                 : renderHistoryView()
         }
       </main>
+
+      <!-- Floating Glassy Navigation Tabs Dock -->
+      <nav class="glass-dock" aria-label="เมนูลัด">
+        ${
+          !isDirector
+            ? `<button class="glass-tab ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">
+                <span class="glass-ico">🏠</span>
+                <span class="glass-lbl">ทำเอกสาร</span>
+              </button>`
+            : ''
+        }
+        <button class="glass-tab ${currentView === 'history' ? 'active' : ''}" data-nav="history">
+          <span class="glass-ico">📁<span class="glass-badge">${state.documents.length}</span></span>
+          <span class="glass-lbl">คลังหลักฐาน</span>
+        </button>
+        <button class="glass-tab glass-center-btn" id="dock-merged-word" title="โหลด Word รวมงวดที่ ${state.period} (ไฟล์เดียว)">
+          <span class="glass-ico">📝</span>
+          <span class="glass-lbl">รวมงวด ${state.period}</span>
+        </button>
+        ${
+          !isDirector
+            ? `<button class="glass-tab ${currentView === 'library' ? 'active' : ''}" data-nav="library">
+                <span class="glass-ico">🏷️</span>
+                <span class="glass-lbl">ราคากลาง</span>
+              </button>
+              <button class="glass-tab ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">
+                <span class="glass-ico">⚙️</span>
+                <span class="glass-lbl">ตั้งค่า</span>
+              </button>`
+            : ''
+        }
+      </nav>
     </div>`;
 
   const canvas = document.getElementById('shader-bg');
@@ -846,6 +894,7 @@ function bindAppEvents() {
   );
 
   document.getElementById('tile-print-10')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
+  document.getElementById('dock-merged-word')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
 
   document.getElementById('btn-logout')?.addEventListener('click', () => {
     state.role = null;
