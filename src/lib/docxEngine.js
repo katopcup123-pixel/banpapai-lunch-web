@@ -418,6 +418,13 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
       tNodes[0].textContent = cleaned;
       for (let i = 1; i < tNodes.length; i++) tNodes[i].textContent = '';
     }
+    // Strip any stray <w:b> / <w:bCs> from leading-space runs so dates, names, and signature lines are ALWAYS regular (non-bold)
+    for (const r of directChildren(p, 'r')) {
+      const rPr = directChildren(r, 'rPr')[0];
+      if (!rPr) continue;
+      for (const b of directChildren(rPr, 'b')) rPr.removeChild(b);
+      for (const bCs of directChildren(rPr, 'bCs')) rPr.removeChild(bCs);
+    }
     const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
     const jc = getOrCreateChild(xmlDoc, pPr, 'jc');
     jc.setAttributeNS(W_NS, 'w:val', 'center');
