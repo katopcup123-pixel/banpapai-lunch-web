@@ -4,7 +4,7 @@ export const DEFAULT_CONFIG = {
   "creator_name": "นายธานครินทร์ สุเมธาลังการ",
   "creator_position": "ครู",
   "officer_name": "นายพชรศรันย์ ทับชม",
-  "head_officer_name": "นางโนราห์ ดีสันเทียะ",
+  "head_officer_name": "นางสาวนภาพร คงแสนคำ",
   "finance_officer_name": "นางสาวน้ำเพชร ชมประเสริฐ",
   "finance_head_name": "นางสาวน้ำเพชร ชมประเสริฐ",
   "director_name": "นางสาวนภาพร คงแสนคำ",

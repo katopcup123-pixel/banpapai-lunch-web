@@ -462,8 +462,7 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
             txt.startsWith('(ลงชื่อ)') ||
             txt.startsWith('ลงชื่อ') ||
             /^\([^)]+\)$/.test(txt) ||
-            txt.startsWith('วันที่ ') ||
-            txt.startsWith('อนุมัติ')
+            txt.startsWith('วันที่ ')
           ) {
             centerParagraphClean(p);
           }
