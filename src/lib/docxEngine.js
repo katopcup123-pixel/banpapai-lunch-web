@@ -410,9 +410,25 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
     if (sumCell) setCellLines(xmlDoc, sumCell, [formatMoney(total)], { bold: true, align: 'center' });
   }
 
-  // 6. Force page break before "หมายเหตุ" and prevent signature lines from wrapping mid-word
+  // 6. Polish spacing, signature alignment, and page break before "หมายเหตุ"
+  const centerParagraphClean = (p, { spaceBefore = null } = {}) => {
+    const tNodes = descendants(p, 't');
+    if (tNodes.length) {
+      const cleaned = tNodes.map((t) => t.textContent || '').join('').trim();
+      tNodes[0].textContent = cleaned;
+      for (let i = 1; i < tNodes.length; i++) tNodes[i].textContent = '';
+    }
+    const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
+    const jc = getOrCreateChild(xmlDoc, pPr, 'jc');
+    jc.setAttributeNS(W_NS, 'w:val', 'center');
+    if (spaceBefore !== null) {
+      const sp = getOrCreateChild(xmlDoc, pPr, 'spacing');
+      sp.setAttributeNS(W_NS, 'w:before', String(spaceBefore));
+    }
+  };
+
   for (const p of topParagraphs) {
-    const txt = getParagraphText(p);
+    const txt = getParagraphText(p).trim();
     if (txt.includes('หมายเหตุ')) {
       const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
       getOrCreateChild(xmlDoc, pPr, 'pageBreakBefore');
@@ -420,12 +436,46 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
     if (/\.{35,}\s*(?:ผู้จัดทำรายการ|ผู้จ่ายเงิน|ผู้จัดทำรายงาน)/.test(txt)) {
       replaceTextSpan(p, /\.{35,}/g, '....................................');
     }
+    // Page 5: add 1 blank line after Table 4 before "รวมทั้งสิ้น", and 1 blank line before "ลงชื่อ..."
+    if (txt.startsWith('รวมทั้งสิ้น')) {
+      const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
+      const sp = getOrCreateChild(xmlDoc, pPr, 'spacing');
+      sp.setAttributeNS(W_NS, 'w:before', '240');
+    }
+    if (/^ลงชื่อ\.{10,}/.test(txt)) {
+      const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
+      const sp = getOrCreateChild(xmlDoc, pPr, 'spacing');
+      sp.setAttributeNS(W_NS, 'w:before', '240');
+    }
   }
 
-  // 7. Widen ingredient-name columns in Tables 1, 2, 3, and 4 so items stay on 1 single line (no row misalignment)
+  // Center-align all signature blocks in Table 0 (Rows 4, 9, 10) cleanly without uneven leading spaces
+  if (tables[0]) {
+    const t0Rows = getTableRows(tables[0]);
+    for (const rIdx of [4, 9, 10]) {
+      if (!t0Rows[rIdx]) continue;
+      for (const cell of getRowCells(t0Rows[rIdx])) {
+        for (const p of directChildren(cell, 'p')) {
+          const txt = getParagraphText(p).trim();
+          if (!txt) continue;
+          if (
+            txt.startsWith('(ลงชื่อ)') ||
+            txt.startsWith('ลงชื่อ') ||
+            /^\([^)]+\)$/.test(txt) ||
+            txt.startsWith('วันที่ ') ||
+            txt.startsWith('อนุมัติ')
+          ) {
+            centerParagraphClean(p);
+          }
+        }
+      }
+    }
+  }
+
+  // 7. Widen ingredient-name columns & ensure "จำนวน" header in Table 3 and row numbers in Table 4 never wrap
   if (tables[1]) setTableColumnWidths(xmlDoc, tables[1], [460, 2300, 4200, 2100]);
   if (tables[2]) setTableColumnWidths(xmlDoc, tables[2], [380, 1450, 3250, 1450, 1150, 1300, 620]);
-  if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [520, 1650, 3150, 780, 1000, 1150, 1250]);
+  if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [500, 1620, 3000, 960, 1020, 1150, 1250]);
   if (tables[4]) setTableColumnWidths(xmlDoc, tables[4], [620, 3430, 1850, 1150, 1200, 817]);
 
   const outXml = new XMLSerializer().serializeToString(xmlDoc);
