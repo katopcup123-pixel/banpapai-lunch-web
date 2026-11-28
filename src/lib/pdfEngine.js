@@ -272,18 +272,36 @@ export function renderPeriodPrintHtml(periodNumber, records, config = {}) {
 export async function generatePdfBlob(htmlString) {
   const html2pdfModule = await import('html2pdf.js');
   const html2pdf = html2pdfModule.default || html2pdfModule;
+
+  // Keep container in viewport (never left:-99999px which causes html2canvas to render blank pages)
+  const backdrop = document.createElement('div');
+  backdrop.style.cssText =
+    'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.45);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px;';
+
   const container = document.createElement('div');
-  container.style.position = 'fixed';
-  container.style.left = '-99999px';
-  container.style.top = '0';
+  container.style.cssText = 'width:794px;background:#ffffff;color:#111111;box-shadow:0 8px 30px rgba(0,0,0,0.25);';
   container.innerHTML = htmlString;
-  document.body.appendChild(container);
+  backdrop.appendChild(container);
+  document.body.appendChild(backdrop);
+
   try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
     const blob = await html2pdf()
       .set({
-        margin: 0,
+        margin: [0, 0, 0, 0],
         image: { type: 'jpeg', quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 794,
+        },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
         pagebreak: { mode: ['css', 'legacy'] },
       })
@@ -291,6 +309,6 @@ export async function generatePdfBlob(htmlString) {
       .outputPdf('blob');
     return blob;
   } finally {
-    document.body.removeChild(container);
+    backdrop.remove();
   }
 }

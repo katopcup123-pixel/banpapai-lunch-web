@@ -171,83 +171,118 @@ function onStudentsOrRateChange(newStudents, newRate) {
   }
 }
 
-async function handleSaveBothFiles() {
+function buildCurrentPayload() {
+  return {
+    day: state.day,
+    month: state.month,
+    year: state.year,
+    period: state.period,
+    doc_code: state.docCode,
+    students: state.students,
+    budget_per_student: state.budgetPerStudent,
+    menu: state.menuName || 'อาหารกลางวัน',
+    ingredients: state.items,
+    total: calcItemsTotal(state.items),
+  };
+}
+
+function ensureBalancedBeforeSave() {
   if (!state.items.length) {
     toast('กรุณาเลือกเมนูอาหารก่อนบันทึก');
-    return;
+    return false;
   }
-
   const target = round2(state.students * state.budgetPerStudent);
   const total = calcItemsTotal(state.items);
   if (Math.abs(target - total) >= 0.01) {
     const ok = confirm(
-      `ยอดวัตถุดิบ (${formatMoney(total)} บ.) ไม่เท่ากับงบต่อวัน (${formatMoney(target)} บ.)\nกด OK เพื่อปรับปิดยอดให้เหลือ 0.00 บาทอัตโนมัติแล้วบันทึกทันที`
+      `ยอดวัตถุดิบ (${formatMoney(total)} บ.) ไม่เท่ากับงบต่อวัน (${formatMoney(target)} บ.)\nกด OK เพื่อปรับปิดยอดให้เหลือ 0.00 บาทอัตโนมัติก่อนบันทึก`
     );
-    if (!ok) return;
+    if (!ok) return false;
     const res = rebalanceCurrentItems(state.items, target, state.marketPrices);
     state.items = res.items;
     state.relaxedWarning = res.relaxedPriceWarning;
   }
+  return true;
+}
 
+// SAVE TO ARCHIVE FIRST (no forced download; download individually or all 10 days together anytime)
+async function handleSaveToArchive() {
+  if (!ensureBalancedBeforeSave()) return;
   state.busy = true;
   render();
-
   try {
-    const payload = {
-      day: state.day,
-      month: state.month,
-      year: state.year,
-      period: state.period,
-      doc_code: state.docCode,
-      students: state.students,
-      budget_per_student: state.budgetPerStudent,
-      menu: state.menuName || 'อาหารกลางวัน',
-      ingredients: state.items,
-      total: calcItemsTotal(state.items),
-    };
+    const payload = buildCurrentPayload();
+    const existing = findDocByDate(payload.day, payload.month, payload.year);
 
-    const tpl = await loadTemplateBytes();
-    const docxBytes = await generateDocxBytes(tpl, payload, state.config);
-    const docxMime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-    const docxName = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'docx');
-    downloadBlob(new Blob([docxBytes], { type: docxMime }), docxName);
+    let driveDocxUrl = existing?.drive_docx_url || '';
+    let drivePdfUrl = existing?.drive_pdf_url || '';
 
-    const html = renderDailyPrintHtml(payload, state.config);
-    const pdfBlob = await generatePdfBlob(html);
-    const pdfBytes = new Uint8Array(await pdfBlob.arrayBuffer());
-    const pdfName = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'pdf');
-    setTimeout(() => downloadBlob(pdfBlob, pdfName), 350);
-
-    let driveDocxUrl = '';
-    let drivePdfUrl = '';
+    // Auto-backup to Google Drive in background if configured
     if (state.config?.gas_url) {
-      toast('กำลังเก็บไฟล์ Word และ PDF ลง Google Drive...');
-      const [upDocx, upPdf] = await Promise.all([
-        uploadToDrive(state.config.gas_url, { filename: docxName, mimeType: docxMime, bytes: docxBytes, year: payload.year, period: payload.period }),
-        uploadToDrive(state.config.gas_url, { filename: pdfName, mimeType: 'application/pdf', bytes: pdfBytes, year: payload.year, period: payload.period }),
-      ]);
+      toast('กำลังบันทึกและอัปโหลดเข้า Google Drive...');
+      const tpl = await loadTemplateBytes();
+      const docxBytes = await generateDocxBytes(tpl, payload, state.config);
+      const docxName = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'docx');
+      const upDocx = await uploadToDrive(state.config.gas_url, {
+        filename: docxName,
+        mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        bytes: docxBytes,
+        year: payload.year,
+        period: payload.period,
+      });
       if (upDocx.ok) driveDocxUrl = upDocx.fileUrl;
-      if (upPdf.ok) drivePdfUrl = upPdf.fileUrl;
     }
 
-    const existing = findDocByDate(payload.day, payload.month, payload.year);
     await store.saveDocument({
       ...existing,
       ...payload,
-      drive_docx_url: driveDocxUrl || existing?.drive_docx_url || '',
-      drive_pdf_url: drivePdfUrl || existing?.drive_pdf_url || '',
+      drive_docx_url: driveDocxUrl,
+      drive_pdf_url: drivePdfUrl,
     });
     state.documents = await store.getDocuments();
 
     const periodCount = state.documents.filter((d) => Number(d.period || 1) === Number(payload.period)).length;
     if (periodCount >= PERIOD_TARGET_DAYS) {
-      toast(`บันทึกครบ ${periodCount}/${PERIOD_TARGET_DAYS} วันแล้ว! กดพิมพ์รวมเล่มทั้งงวดในไฟล์เดียวได้เลย`, 5000);
+      toast(`✓ บันทึกเข้าคลังแล้ว! งวดที่ ${payload.period} ครบ ${periodCount}/${PERIOD_TARGET_DAYS} วัน พร้อมพิมพ์รวมไฟล์เดียว`, 5000);
     } else {
-      toast(`บันทึกสำเร็จ! ออกไฟล์ Word + PDF (บค.${payload.doc_code}) เรียบร้อยแล้ว`);
+      toast(`✓ บันทึกวันที่ ${payload.day} ${payload.month} (บค.${payload.doc_code}) เข้าคลังเรียบร้อย (${periodCount}/${PERIOD_TARGET_DAYS} วัน)`);
     }
   } catch (err) {
     console.error(err);
     toast(`เกิดข้อผิดพลาด: ${err.message}`);
+  } finally {
+    state.busy = false;
+    render();
+  }
+}
+
+async function handleDownloadSingle(format) {
+  if (!ensureBalancedBeforeSave()) return;
+  const payload = buildCurrentPayload();
+
+  if (format === 'print') {
+    openPrintWindow(renderDailyPrintHtml(payload, state.config), `พิมพ์ บค.${payload.doc_code}`);
+    return;
+  }
+
+  state.busy = true;
+  render();
+  try {
+    if (format === 'docx') {
+      const tpl = await loadTemplateBytes();
+      const bytes = await generateDocxBytes(tpl, payload, state.config);
+      const name = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'docx');
+      downloadBlob(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), name);
+      toast(`ดาวน์โหลด ${name} เรียบร้อย`);
+    } else if (format === 'pdf') {
+      const blob = await generatePdfBlob(renderDailyPrintHtml(payload, state.config));
+      const name = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'pdf');
+      downloadBlob(blob, name);
+      toast(`ดาวน์โหลด ${name} เรียบร้อย`);
+    }
+  } catch (err) {
+    console.error(err);
+    toast(`สร้างไฟล์ไม่สำเร็จ: ${err.message}`);
   } finally {
     state.busy = false;
     render();
@@ -496,9 +531,14 @@ function renderWorkspace() {
             <div style="font-size:11px;color:var(--muted);text-align:right;">(${thaiBahtText(total)})</div>
           </div>
 
-          <button id="btn-save-both" class="btn btn-primary" style="width:100%;padding:13px;" ${state.busy ? 'disabled' : ''}>
-            ${state.busy ? '⏳ กำลังสร้าง 2 ไฟล์...' : '💾 บันทึก & ออก 2 ไฟล์ (Word + PDF)'}
+          <button id="btn-save-archive" class="btn btn-primary" style="width:100%;padding:13px;" ${state.busy ? 'disabled' : ''}>
+            ${state.busy ? '⏳ กำลังบันทึก...' : '💾 บันทึกเข้าคลังเอกสาร (รอรวบรวม)'}
           </button>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+            <button id="btn-dl-docx" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>📝 Word</button>
+            <button id="btn-dl-pdf" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>📄 PDF</button>
+            <button id="btn-dl-print" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>🖨️ พิมพ์</button>
+          </div>
         </aside>
       </div>
     </div>`;
@@ -901,7 +941,10 @@ function bindAppEvents() {
     render();
   });
 
-  document.getElementById('btn-save-both')?.addEventListener('click', handleSaveBothFiles);
+  document.getElementById('btn-save-archive')?.addEventListener('click', handleSaveToArchive);
+  document.getElementById('btn-dl-docx')?.addEventListener('click', () => handleDownloadSingle('docx'));
+  document.getElementById('btn-dl-pdf')?.addEventListener('click', () => handleDownloadSingle('pdf'));
+  document.getElementById('btn-dl-print')?.addEventListener('click', () => handleDownloadSingle('print'));
 
   // History actions
   document.querySelectorAll('[data-hist-period-print]').forEach((b) =>
