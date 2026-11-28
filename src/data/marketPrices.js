@@ -37,6 +37,13 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
+  "กล้วยน้ำว้า/ส้ม": {
+    "default": 19.5,
+    "min": 16,
+    "max": 24.5,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
   "กล้วยน้ำว้าสุก (หวีละ 15 ผล)": {
     "default": 30.0,
     "min": 24,
@@ -191,6 +198,13 @@ export const MARKET_PRICES = {
     "unit": "กำ",
     "scaleType": "discrete"
   },
+  "ชุดผักลาบ หอมแดง": {
+    "default": 15.0,
+    "min": 12,
+    "max": 20.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
   "ซอยหอยนางรม": {
     "default": 45.0,
     "min": 36,
@@ -289,6 +303,13 @@ export const MARKET_PRICES = {
     "unit": "กำ",
     "scaleType": "discrete"
   },
+  "ต้นหอม ผักชี กระเทียม": {
+    "default": 15.0,
+    "min": 12,
+    "max": 20.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
   "ต้นหอม ผักชีฝรั่ง ผักชี": {
     "default": 80.0,
     "min": 64,
@@ -297,13 +318,6 @@ export const MARKET_PRICES = {
     "scaleType": "weight"
   },
   "ต้นหอมผักชี": {
-    "default": 15.0,
-    "min": 12,
-    "max": 20.0,
-    "unit": "กำ",
-    "scaleType": "discrete"
-  },
-  "ต้นหอมผักชีและกระเทียม": {
     "default": 15.0,
     "min": 12,
     "max": 20.0,
@@ -345,7 +359,7 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ถั่วลิสงคั่วและกุ้งแห้ง": {
+  "ถั่วลิสงคั่ว กุ้งแห้ง": {
     "default": 200.0,
     "min": 160,
     "max": 250,
@@ -478,13 +492,6 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผงทำหมูแดงและน้ำราดหมูแดง": {
-    "default": 25.0,
-    "min": 20,
-    "max": 31,
-    "unit": "ห่อ",
-    "scaleType": "fixed"
-  },
   "ผงพะโล้": {
     "default": 15.0,
     "min": 12,
@@ -492,87 +499,17 @@ export const MARKET_PRICES = {
     "unit": "ห่อ",
     "scaleType": "fixed"
   },
-  "ผลไม้ตามฤดูกาล (กล้วยน้ำว้า/ส้ม)": {
-    "default": 19.5,
-    "min": 16,
-    "max": 24.5,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
+  "ผงหมูแดง น้ำราด": {
+    "default": 25.0,
+    "min": 20,
+    "max": 31,
+    "unit": "ห่อ",
+    "scaleType": "fixed"
   },
-  "ผลไม้ตามฤดูกาล (ฝรั่ง)": {
-    "default": 23.0,
-    "min": 18,
-    "max": 29,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (ฝรั่ง/ส้ม/แตงโม)": {
+  "ผลไม้ตามฤดูกาล": {
     "default": 33.0,
     "min": 26,
     "max": 41,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (ฝรั่ง/แอปเปิล)": {
-    "default": 39.5,
-    "min": 32,
-    "max": 49,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (มะม่วง/ฝรั่ง)": {
-    "default": 41.0,
-    "min": 33,
-    "max": 51,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (ส้มเขียวหวาน)": {
-    "default": 58.5,
-    "min": 47,
-    "max": 73,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (องุ่น/ส้ม)": {
-    "default": 4.0,
-    "min": 3,
-    "max": 9.0,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (แก้วมังกร)": {
-    "default": 54.0,
-    "min": 43,
-    "max": 68,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (แคนตาลูป/ฝรั่ง)": {
-    "default": 23.0,
-    "min": 18,
-    "max": 29,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (แคนตาลูป/แตงโม)": {
-    "default": -6.5,
-    "min": 1,
-    "max": -1.5,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (แตงโม)": {
-    "default": 28.0,
-    "min": 22,
-    "max": 35,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผลไม้ตามฤดูกาล (แอปเปิล/ฝรั่ง)": {
-    "default": 58.0,
-    "min": 46,
-    "max": 72,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
@@ -583,7 +520,7 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักกาดขาว แครอท เห็ดหอม": {
+  "ผักกาดขาว แครอท": {
     "default": 55.0,
     "min": 44,
     "max": 69,
@@ -646,42 +583,42 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักรวมมิตร (กะหล่ำดอก บรอกโคลี แครอท ข้าวโพดอ่อน)": {
+  "ผักผัดเปรี้ยวหวาน": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักรวมมิตร": {
     "default": 65.0,
     "min": 52,
     "max": 81,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักสดเคียง (กะหล่ำปลี/แตงกวา)": {
+  "ผักสดเคียง": {
     "default": 35.0,
     "min": 28,
     "max": 44,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักสดเคียง (ถั่วงอก ถั่วฝักยาว กะหล่ำปลี)": {
-    "default": 40.0,
-    "min": 32,
-    "max": 50,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "ผักสดและผักต้ม (แตงกวา มะเขือเปราะ ถั่วฝักยาว)": {
+  "ผักสดและผักต้ม": {
     "default": 45.0,
     "min": 36,
     "max": 56,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักสามสี (แครอท ข้าวโพด ถั่วลันเตา)": {
+  "ผักสามสี": {
     "default": 80.0,
     "min": 64,
     "max": 100,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "ผักแกงส้ม (ผักกาดขาว ถั่วฝักยาว หัวไชเท้า มะละกอ)": {
+  "ผักแกงส้มรวม": {
     "default": 45.0,
     "min": 36,
     "max": 56,
@@ -692,6 +629,13 @@ export const MARKET_PRICES = {
     "default": 50.0,
     "min": 40,
     "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ฝรั่ง/แอปเปิล": {
+    "default": 39.5,
+    "min": 32,
+    "max": 49,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
@@ -744,7 +688,7 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "พริกแกงน้ำยาและกระชาย": {
+  "พริกแกงน้ำยา กระชาย": {
     "default": 100.0,
     "min": 80,
     "max": 125,
@@ -821,7 +765,7 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "มะขามเปียกและหอมแดงเจียว": {
+  "มะขามเปียก หอมเจียว": {
     "default": 70.0,
     "min": 56,
     "max": 88,
@@ -835,7 +779,7 @@ export const MARKET_PRICES = {
     "unit": "ลูก",
     "scaleType": "discrete"
   },
-  "มะนาวและพริกขี้หนู": {
+  "มะนาว พริกขี้หนู": {
     "default": 70.0,
     "min": 56,
     "max": 88,
@@ -884,14 +828,21 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "มะเขือเทศสีดา": {
+  "มะเขือเทศ ถั่วฝักยาว": {
     "default": 50.0,
     "min": 40,
     "max": 62,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "มะเขือเทศและถั่วฝักยาว": {
+  "มะเขือเทศ หอมใหญ่": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือเทศสีดา": {
     "default": 50.0,
     "min": 40,
     "max": 62,
@@ -905,13 +856,6 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "มะเขือเทศและหอมใหญ่ (ใส่ไข่เจียว)": {
-    "default": 50.0,
-    "min": 40,
-    "max": 62,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
   "มะเขือเปราะ": {
     "default": 40.0,
     "min": 32,
@@ -919,17 +863,17 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "มะเขือเปราะและมะเขือพวง": {
-    "default": 50.0,
-    "min": 40,
-    "max": 62,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "มะเขือเปราะและหน่อไม้/ฟักทอง": {
+  "มะเขือเปราะ ฟักทอง": {
     "default": 45.0,
     "min": 36,
     "max": 56,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือเปราะ มะเขือพวง": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
@@ -972,13 +916,6 @@ export const MARKET_PRICES = {
     "default": 140.0,
     "min": 112,
     "max": 175,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "สับปะรด แตงกวา มะเขือเทศ หอมใหญ่": {
-    "default": 50.0,
-    "min": 40,
-    "max": 62,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
@@ -1031,13 +968,6 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "หอมแดง ต้นหอม ผักชีฝรั่ง สะระแหน่": {
-    "default": 15.0,
-    "min": 12,
-    "max": 20.0,
-    "unit": "กำ",
-    "scaleType": "discrete"
-  },
   "หอมใหญ่": {
     "default": 40.0,
     "min": 32,
@@ -1063,6 +993,13 @@ export const MARKET_PRICES = {
     "default": 120.0,
     "min": 96,
     "max": 150,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "องุ่น/ส้ม": {
+    "default": 4.0,
+    "min": 3,
+    "max": 9.0,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
@@ -1094,7 +1031,7 @@ export const MARKET_PRICES = {
     "unit": "ห่อ",
     "scaleType": "fixed"
   },
-  "เครื่องต้มยำ (ข่า ตะไคร้ ใบมะกรูด)": {
+  "เครื่องต้มยำ": {
     "default": 15.0,
     "min": 12,
     "max": 20.0,
@@ -1136,13 +1073,6 @@ export const MARKET_PRICES = {
     "unit": "ขวด",
     "scaleType": "fixed"
   },
-  "เนื้อปลาทับทิม/ปลานิล (แกงส้ม)": {
-    "default": 120.0,
-    "min": 96,
-    "max": 150,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
   "เนื้อปลานิล": {
     "default": 120.0,
     "min": 96,
@@ -1157,28 +1087,21 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "เนื้อหมู/อกไก่ (ผัดเปรี้ยวหวาน)": {
+  "เนื้อหมู/อกไก่": {
     "default": 150.0,
     "min": 120,
     "max": 188,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
+  "เนื้อหมูสันคอ": {
+    "default": 180.0,
+    "min": 144,
+    "max": 225,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
   "เนื้อหมูสันนอก": {
-    "default": 180.0,
-    "min": 144,
-    "max": 225,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "เนื้อหมูสันนอก (ทำหมูแดง)": {
-    "default": 180.0,
-    "min": 144,
-    "max": 225,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
-  "เนื้อหมูสามชั้น/สันคอ": {
     "default": 180.0,
     "min": 144,
     "max": 225,
@@ -1283,6 +1206,20 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
+  "แคนตาลูป/ฝรั่ง": {
+    "default": 23.0,
+    "min": 18,
+    "max": 29,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แคนตาลูป/แตงโม": {
+    "default": -6.5,
+    "min": 1,
+    "max": -1.5,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
   "แครอท": {
     "default": 28.0,
     "min": 22,
@@ -1297,7 +1234,7 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "แตงกวาและกะหล่ำปลีสด": {
+  "แตงกวา กะหล่ำปลี": {
     "default": 35.0,
     "min": 28,
     "max": 44,
@@ -1346,6 +1283,13 @@ export const MARKET_PRICES = {
     "unit": "ถุง",
     "scaleType": "fixed"
   },
+  "แอปเปิล/ฝรั่ง": {
+    "default": 58.0,
+    "min": 46,
+    "max": 72,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
   "โครงไก่ต้มซุป": {
     "default": 30.0,
     "min": 24,
@@ -1367,7 +1311,7 @@ export const MARKET_PRICES = {
     "unit": "กำ",
     "scaleType": "discrete"
   },
-  "ใบมะกรูดและพริกชี้ฟ้า": {
+  "ใบมะกรูด พริกชี้ฟ้า": {
     "default": 15.0,
     "min": 12,
     "max": 20.0,
@@ -1388,14 +1332,14 @@ export const MARKET_PRICES = {
     "unit": "กำ",
     "scaleType": "discrete"
   },
-  "ใบโหระพาและพริกชี้ฟ้า": {
+  "ใบโหระพา พริกชี้ฟ้า": {
     "default": 15.0,
     "min": 12,
     "max": 20.0,
     "unit": "กำ",
     "scaleType": "discrete"
   },
-  "ใบโหระพาและใบมะกรูด": {
+  "ใบโหระพา ใบมะกรูด": {
     "default": 15.0,
     "min": 12,
     "max": 20.0,

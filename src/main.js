@@ -544,11 +544,9 @@ function renderWorkspace() {
           <button id="btn-save-archive" class="btn btn-primary" style="width:100%;padding:13px;" ${state.busy ? 'disabled' : ''}>
             ${state.busy ? '⏳ กำลังบันทึก...' : '💾 บันทึกเข้าคลังเอกสาร (รอรวบรวม)'}
           </button>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
-            <button id="btn-dl-docx" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>📝 Word</button>
-            <button id="btn-dl-pdf" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>📄 PDF</button>
-            <button id="btn-dl-print" class="btn btn-outline btn-sm" ${state.busy ? 'disabled' : ''}>🖨️ พิมพ์</button>
-          </div>
+          <button id="btn-dl-docx" class="btn btn-outline btn-sm" style="width:100%;" ${state.busy ? 'disabled' : ''}>
+            📝 ดาวน์โหลดไฟล์ Word วันนี้ (.docx)
+          </button>
         </aside>
       </div>
     </div>`;
@@ -592,8 +590,6 @@ function renderHistoryView() {
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
                       <button class="btn btn-primary btn-sm" data-hist-period-merged="${p}">📝 โหลด Word รวมเล่มทั้งงวด (ไฟล์เดียว)</button>
                       <button class="btn btn-outline btn-sm" data-hist-period-zip="${p}">📦 Word แยกวัน (.ZIP)</button>
-                      <button class="btn btn-success btn-sm" data-hist-period-print="${p}">🖨️ พิมพ์</button>
-                      <button class="btn btn-outline btn-sm" data-hist-period-pdf="${p}">📥 PDF</button>
                     </div>
                   </div>
                   <table class="data-table">
@@ -613,10 +609,8 @@ function renderHistoryView() {
                           <td style="white-space:nowrap;"><b>${formatMoney(r.total)}</b></td>
                           <td>${r.director_checked ? `<span class="badge badge-success">✓ ผอ. ตรวจแล้ว</span>` : `<span class="badge badge-accent">รอตรวจ</span>`}</td>
                           <td style="display:flex;gap:6px;flex-wrap:wrap;">
-                            ${r.drive_pdf_url ? `<a class="btn btn-outline btn-sm" href="${esc(r.drive_pdf_url)}" target="_blank">Drive PDF</a>` : ''}
                             ${r.drive_docx_url ? `<a class="btn btn-outline btn-sm" href="${esc(r.drive_docx_url)}" target="_blank">Drive Word</a>` : ''}
-                            <button class="btn btn-outline btn-sm" data-redownload-pdf="${esc(r.id)}">PDF</button>
-                            <button class="btn btn-outline btn-sm" data-redownload-docx="${esc(r.id)}">Word</button>
+                            <button class="btn btn-outline btn-sm" data-redownload-docx="${esc(r.id)}">📝 Word</button>
                             ${
                               isDirector
                                 ? `<button class="btn btn-success btn-sm" data-toggle-check="${esc(r.id)}">${r.director_checked ? 'ยกเลิกตรวจ' : '✓ ตรวจแล้ว'}</button>`

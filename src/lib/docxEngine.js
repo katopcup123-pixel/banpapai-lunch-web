@@ -190,6 +190,42 @@ function getRowCells(row) {
   return directChildren(row, 'tc');
 }
 
+function setTableColumnWidths(xmlDoc, table, widths) {
+  const tblPr = getOrCreateChild(xmlDoc, table, 'tblPr', true);
+  const tblW = getOrCreateChild(xmlDoc, tblPr, 'tblW');
+  tblW.setAttributeNS(W_NS, 'w:type', 'dxa');
+  tblW.setAttributeNS(W_NS, 'w:w', String(widths.reduce((a, b) => a + b, 0)));
+
+  const tblLayout = getOrCreateChild(xmlDoc, tblPr, 'tblLayout');
+  tblLayout.setAttributeNS(W_NS, 'w:type', 'fixed');
+
+  let tblGrid = directChildren(table, 'tblGrid')[0];
+  if (!tblGrid) {
+    tblGrid = xmlDoc.createElementNS(W_NS, 'w:tblGrid');
+    const firstTr = directChildren(table, 'tr')[0];
+    if (firstTr) table.insertBefore(tblGrid, firstTr);
+    else table.appendChild(tblGrid);
+  }
+  while (tblGrid.firstChild) tblGrid.removeChild(tblGrid.firstChild);
+  for (const w of widths) {
+    const col = xmlDoc.createElementNS(W_NS, 'w:gridCol');
+    col.setAttributeNS(W_NS, 'w:w', String(w));
+    tblGrid.appendChild(col);
+  }
+
+  for (const row of getTableRows(table)) {
+    const cells = getRowCells(row);
+    // Only apply per-cell widths on unmerged rows matching column count
+    if (cells.length !== widths.length) continue;
+    for (let i = 0; i < widths.length; i++) {
+      const tcPr = getOrCreateChild(xmlDoc, cells[i], 'tcPr', true);
+      const tcW = getOrCreateChild(xmlDoc, tcPr, 'tcW');
+      tcW.setAttributeNS(W_NS, 'w:type', 'dxa');
+      tcW.setAttributeNS(W_NS, 'w:w', String(widths[i]));
+    }
+  }
+}
+
 export async function generateDocxBytes(templateArrayBuffer, payload, config = {}) {
   const { DOMParser, XMLSerializer } = await getXmlCodec();
   const zip = await JSZip.loadAsync(templateArrayBuffer);
@@ -374,13 +410,23 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
     if (sumCell) setCellLines(xmlDoc, sumCell, [formatMoney(total)], { bold: true, align: 'center' });
   }
 
-  // 6. Force page break before "หมายเหตุ"
+  // 6. Force page break before "หมายเหตุ" and prevent signature lines from wrapping mid-word
   for (const p of topParagraphs) {
-    if (getParagraphText(p).includes('หมายเหตุ')) {
+    const txt = getParagraphText(p);
+    if (txt.includes('หมายเหตุ')) {
       const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
       getOrCreateChild(xmlDoc, pPr, 'pageBreakBefore');
     }
+    if (/\.{35,}\s*(?:ผู้จัดทำรายการ|ผู้จ่ายเงิน|ผู้จัดทำรายงาน)/.test(txt)) {
+      replaceTextSpan(p, /\.{35,}/g, '....................................');
+    }
   }
+
+  // 7. Widen ingredient-name columns in Tables 1, 2, 3, and 4 so items stay on 1 single line (no row misalignment)
+  if (tables[1]) setTableColumnWidths(xmlDoc, tables[1], [460, 2300, 4200, 2100]);
+  if (tables[2]) setTableColumnWidths(xmlDoc, tables[2], [380, 1450, 3250, 1450, 1150, 1300, 620]);
+  if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [520, 1650, 3150, 780, 1000, 1150, 1250]);
+  if (tables[4]) setTableColumnWidths(xmlDoc, tables[4], [450, 3600, 1850, 1150, 1200, 817]);
 
   const outXml = new XMLSerializer().serializeToString(xmlDoc);
   zip.file('word/document.xml', outXml);
