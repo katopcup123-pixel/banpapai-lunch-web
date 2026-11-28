@@ -13,7 +13,8 @@
   "dependencies": {
     "firebase": "^10.14.1",
     "html2pdf.js": "^0.10.2",
-    "jszip": "^3.10.1"
+    "jszip": "^3.10.1",
+    "shaders": "^4.0.7"
   },
   "devDependencies": {
     "@xmldom/xmldom": "^0.8.10",

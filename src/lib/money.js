@@ -103,3 +103,16 @@ export function calcItemsTotal(items) {
     (items || []).reduce((sum, it) => sum + round2(parseNum(it.qty) * parseNum(it.price)), 0)
   );
 }
+
+export function nextDocCode(documents = [], year = 2570) {
+  const y = Number(year) || 2570;
+  let maxSeq = 0;
+  for (const doc of documents || []) {
+    const raw = String(doc?.doc_code || '').replace(/^บค\./, '').trim();
+    const m = raw.match(/^(\d+)\s*\/\s*(\d{4})$/);
+    if (m && Number(m[2]) === y) {
+      maxSeq = Math.max(maxSeq, Number(m[1]));
+    }
+  }
+  return `${String(maxSeq + 1).padStart(3, '0')}/${y}`;
+}

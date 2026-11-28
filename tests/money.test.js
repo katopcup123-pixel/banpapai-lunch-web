@@ -7,6 +7,7 @@ import {
   trimNumber,
   thaiBahtText,
   buildOutputFilename,
+  nextDocCode,
 } from '../src/lib/money.js';
 
 describe('money utilities', () => {
@@ -39,5 +40,11 @@ describe('money utilities', () => {
   it('builds safe output filenames replacing slashes in doc code', () => {
     expect(buildOutputFilename(15, 'พฤษภาคม', 2569, '101/2569')).toBe('15 พฤษภาคม 2569- 101-2569.docx');
     expect(buildOutputFilename(15, 'พฤษภาคม', 2569, 'บค.101/2569', 'pdf')).toBe('15 พฤษภาคม 2569- 101-2569.pdf');
+  });
+
+  it('auto-numbers doc code starting at 001/2570', () => {
+    expect(nextDocCode([], 2570)).toBe('001/2570');
+    expect(nextDocCode([{ doc_code: '001/2570' }, { doc_code: '002/2570' }], 2570)).toBe('003/2570');
+    expect(nextDocCode([{ doc_code: '101/2569' }], 2570)).toBe('001/2570');
   });
 });

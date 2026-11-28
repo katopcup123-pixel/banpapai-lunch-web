@@ -153,7 +153,8 @@ export const DEFAULT_MENUS = [
         "price": 5.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-02",
@@ -281,7 +282,8 @@ export const DEFAULT_MENUS = [
         "price": 50.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-03",
@@ -423,7 +425,8 @@ export const DEFAULT_MENUS = [
         "price": 42.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-04",
@@ -558,7 +561,8 @@ export const DEFAULT_MENUS = [
         "price": 45.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-05",
@@ -707,7 +711,8 @@ export const DEFAULT_MENUS = [
         "price": 45.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-06",
@@ -821,7 +826,8 @@ export const DEFAULT_MENUS = [
         "price": 50.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-07",
@@ -949,7 +955,8 @@ export const DEFAULT_MENUS = [
         "price": 40.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-08",
@@ -1091,7 +1098,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-09",
@@ -1184,7 +1192,8 @@ export const DEFAULT_MENUS = [
         "price": 60.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-10",
@@ -1270,7 +1279,8 @@ export const DEFAULT_MENUS = [
         "price": 55.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-11",
@@ -1398,7 +1408,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-12",
@@ -1505,7 +1516,8 @@ export const DEFAULT_MENUS = [
         "price": 30.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-13",
@@ -1633,7 +1645,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-14",
@@ -1733,7 +1746,8 @@ export const DEFAULT_MENUS = [
         "price": 45.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-15",
@@ -1854,7 +1868,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-16",
@@ -1989,7 +2004,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-17",
@@ -2131,7 +2147,8 @@ export const DEFAULT_MENUS = [
         "price": 50.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-18",
@@ -2217,7 +2234,8 @@ export const DEFAULT_MENUS = [
         "price": 45.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-19",
@@ -2324,7 +2342,8 @@ export const DEFAULT_MENUS = [
         "price": 5.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-20",
@@ -2452,7 +2471,8 @@ export const DEFAULT_MENUS = [
         "price": 60.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-21",
@@ -2552,7 +2572,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-22",
@@ -2652,7 +2673,8 @@ export const DEFAULT_MENUS = [
         "price": 60.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-23",
@@ -2780,7 +2802,8 @@ export const DEFAULT_MENUS = [
         "price": 10.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=480&q=75"
   },
   {
     "id": "menu-24",
@@ -2873,6 +2896,7 @@ export const DEFAULT_MENUS = [
         "price": 50.0,
         "note": ""
       }
-    ]
+    ],
+    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
   }
 ];

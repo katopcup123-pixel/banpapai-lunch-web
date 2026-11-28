@@ -12,9 +12,10 @@ export const DEFAULT_CONFIG = {
   "inspector_chairman": "นางสาวนริศรา พืชผักหวาน",
   "default_students": 62,
   "default_budget_per_student": 27.0,
-  "default_doc_code": "101/2569",
+  "default_doc_code": "001/2570",
   "teacher_pin_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
   "director_pin_hash": "9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0",
   "gas_url": "",
-  "base_students": 62
+  "base_students": 62,
+  "default_year": 2570
 };
