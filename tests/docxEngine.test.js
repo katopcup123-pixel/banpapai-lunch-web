@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import JSZip from 'jszip';
-import { generateDocxBytes, buildPeriodZipBytes } from '../src/lib/docxEngine.js';
+import { generateDocxBytes, buildPeriodZipBytes, buildMergedPeriodDocxBytes } from '../src/lib/docxEngine.js';
 import { DEFAULT_CONFIG } from '../src/data/defaultConfig.js';
 import { DEFAULT_MENUS } from '../src/data/defaultMenus.js';
 import { scaleAndBalanceMenu } from '../src/lib/autoBalance.js';
@@ -94,5 +94,23 @@ describe('docxEngine', () => {
       '2 มิถุนายน 2569- 102-2569.docx',
       '30 พฤษภาคม 2569- 101-2569.docx',
     ]);
+  });
+
+  it('merges multiple days into ONE single .docx file preserving all days and page breaks', async () => {
+    const templateBuf = fs.readFileSync(TEMPLATE_PATH);
+    const mergedBytes = await buildMergedPeriodDocxBytes(
+      templateBuf,
+      [
+        { day: 3, month: 'พฤศจิกายน', year: 2569, doc_code: '002/2570', students: 64, menu: DEFAULT_MENUS[1].name, ingredients: DEFAULT_MENUS[1].items },
+        { day: 2, month: 'พฤศจิกายน', year: 2569, doc_code: '001/2570', students: 64, menu: DEFAULT_MENUS[0].name, ingredients: DEFAULT_MENUS[0].items },
+      ],
+      DEFAULT_CONFIG
+    );
+    const xml = await extractXmlText(mergedBytes);
+    const plain = xml.replace(/<[^>]+>/g, '');
+    expect(plain).toContain('(บค.001/2570)');
+    expect(plain).toContain('(บค.002/2570)');
+    expect(plain.indexOf('(บค.001/2570)')).toBeLessThan(plain.indexOf('(บค.002/2570)'));
+    expect(xml).toContain('w:type="page"');
   });
 });

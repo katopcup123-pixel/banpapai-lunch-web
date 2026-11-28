@@ -13,7 +13,7 @@ import {
   nextDocCode,
 } from './lib/money.js';
 import { scaleAndBalanceMenu, rebalanceCurrentItems } from './lib/autoBalance.js';
-import { generateDocxBytes, buildPeriodZipBytes } from './lib/docxEngine.js';
+import { generateDocxBytes, buildPeriodZipBytes, buildMergedPeriodDocxBytes } from './lib/docxEngine.js';
 import { renderDailyPrintHtml, renderPeriodPrintHtml, generatePdfBlob } from './lib/pdfEngine.js';
 import { uploadToDrive } from './lib/driveBridge.js';
 import { mountLightShader } from './lib/shaderBg.js';
@@ -305,7 +305,17 @@ async function handlePeriodAction(periodNum, action) {
   render();
   try {
     const year = recs[0].year || state.year;
-    if (action === 'pdf') {
+    if (action === 'merged-docx') {
+      const tpl = await loadTemplateBytes();
+      const bytes = await buildMergedPeriodDocxBytes(tpl, recs, state.config);
+      const filename = `รวมเล่มอาหารกลางวัน_งวดที่${periodNum}_${recs.length}วัน_พศ${year}.docx`;
+      const mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      downloadBlob(new Blob([bytes], { type: mimeType }), filename);
+      if (state.config?.gas_url) {
+        await uploadToDrive(state.config.gas_url, { filename, mimeType, bytes, year, period: periodNum });
+      }
+      toast(`ดาวน์โหลด Word รวมเล่มงวดที่ ${periodNum} (${recs.length} วัน ในไฟล์เดียว) เรียบร้อย!`);
+    } else if (action === 'pdf') {
       const blob = await generatePdfBlob(renderPeriodPrintHtml(periodNum, recs, state.config));
       const filename = `รวมเล่มอาหารกลางวัน_งวดที่${periodNum}_${recs.length}วัน_พศ${year}.pdf`;
       downloadBlob(blob, filename);
@@ -580,9 +590,10 @@ function renderHistoryView() {
                       <b>งวดที่ ${p}</b> • บันทึกแล้ว ${recs.length} / ${PERIOD_TARGET_DAYS} วัน • รวม <b>฿${formatMoney(sum)}</b>
                     </div>
                     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                      <button class="btn btn-success btn-sm" data-hist-period-print="${p}">🖨️ พิมพ์ทั้งงวดในไฟล์เดียว</button>
-                      <button class="btn btn-primary btn-sm" data-hist-period-pdf="${p}">📥 PDF รวมเล่ม</button>
-                      <button class="btn btn-outline btn-sm" data-hist-period-zip="${p}">📦 Word ZIP</button>
+                      <button class="btn btn-primary btn-sm" data-hist-period-merged="${p}">📝 โหลด Word รวมเล่มทั้งงวด (ไฟล์เดียว)</button>
+                      <button class="btn btn-outline btn-sm" data-hist-period-zip="${p}">📦 Word แยกวัน (.ZIP)</button>
+                      <button class="btn btn-success btn-sm" data-hist-period-print="${p}">🖨️ พิมพ์</button>
+                      <button class="btn btn-outline btn-sm" data-hist-period-pdf="${p}">📥 PDF</button>
                     </div>
                   </div>
                   <table class="data-table">
@@ -768,8 +779,8 @@ function render() {
               : ''
           }
           <button class="action-tile tile-green" id="tile-print-10">
-            <div class="tile-icon">🖨️</div>
-            <div><div class="tile-title">พิมพ์รวมงวด ${state.period}</div><div class="tile-sub">${periodDocs.length}/${PERIOD_TARGET_DAYS} วัน ในไฟล์เดียว</div></div>
+            <div class="tile-icon">📝</div>
+            <div><div class="tile-title">Word รวมงวด ${state.period}</div><div class="tile-sub">${periodDocs.length}/${PERIOD_TARGET_DAYS} วัน ไฟล์เดียวเป๊ะ 100%</div></div>
           </button>
           <button class="action-tile tile-purple ${currentView === 'history' ? 'active' : ''}" data-nav="history">
             <div class="tile-icon">📁</div>
@@ -840,7 +851,7 @@ function bindAppEvents() {
     })
   );
 
-  document.getElementById('tile-print-10')?.addEventListener('click', () => handlePeriodAction(state.period, 'print'));
+  document.getElementById('tile-print-10')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
 
   document.getElementById('btn-logout')?.addEventListener('click', () => {
     state.role = null;
@@ -947,6 +958,9 @@ function bindAppEvents() {
   document.getElementById('btn-dl-print')?.addEventListener('click', () => handleDownloadSingle('print'));
 
   // History actions
+  document.querySelectorAll('[data-hist-period-merged]').forEach((b) =>
+    b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodMerged), 'merged-docx'))
+  );
   document.querySelectorAll('[data-hist-period-print]').forEach((b) =>
     b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodPrint), 'print'))
   );

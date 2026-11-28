@@ -387,6 +387,58 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
   return zip.generateAsync({ type: 'uint8array' });
 }
 
+export async function buildMergedPeriodDocxBytes(templateArrayBuffer, records, config = {}) {
+  const monthIdx = Object.fromEntries(THAI_MONTHS.map((m, i) => [m, i + 1]));
+  const sorted = [...records].sort((a, b) => {
+    if (a.year !== b.year) return a.year - b.year;
+    if ((monthIdx[a.month] || 0) !== (monthIdx[b.month] || 0)) return (monthIdx[a.month] || 0) - (monthIdx[b.month] || 0);
+    return a.day - b.day;
+  });
+  if (!sorted.length) throw new Error('ไม่มีเอกสารในงวดนี้');
+
+  const { DOMParser, XMLSerializer } = await getXmlCodec();
+
+  // Start from the first day's generated .docx so all styles, margins, fonts & relationships are 100% preserved
+  const firstBytes = await generateDocxBytes(templateArrayBuffer, sorted[0], config);
+  if (sorted.length === 1) return firstBytes;
+
+  const masterZip = await JSZip.loadAsync(firstBytes);
+  const masterXmlStr = await masterZip.file('word/document.xml').async('string');
+  const masterDoc = new DOMParser().parseFromString(masterXmlStr, 'application/xml');
+  const masterBody = descendants(masterDoc, 'body')[0];
+  const masterSectPr = directChildren(masterBody, 'sectPr')[0] || null;
+
+  for (let i = 1; i < sorted.length; i++) {
+    const dayBytes = await generateDocxBytes(templateArrayBuffer, sorted[i], config);
+    const dayZip = await JSZip.loadAsync(dayBytes);
+    const dayXmlStr = await dayZip.file('word/document.xml').async('string');
+    const dayDoc = new DOMParser().parseFromString(dayXmlStr, 'application/xml');
+    const dayBody = descendants(dayDoc, 'body')[0];
+
+    // Insert clean page break before the next day
+    const pbP = masterDoc.createElementNS(W_NS, 'w:p');
+    const pbR = masterDoc.createElementNS(W_NS, 'w:r');
+    const pbBr = masterDoc.createElementNS(W_NS, 'w:br');
+    pbBr.setAttributeNS(W_NS, 'w:type', 'page');
+    pbR.appendChild(pbBr);
+    pbP.appendChild(pbR);
+    if (masterSectPr) masterBody.insertBefore(pbP, masterSectPr);
+    else masterBody.appendChild(pbP);
+
+    // Append every child element of dayBody except its sectPr
+    for (let node = dayBody.firstChild; node; node = node.nextSibling) {
+      if (node.nodeType === 1 && node.localName === 'sectPr') continue;
+      const imported = masterDoc.importNode ? masterDoc.importNode(node, true) : node.cloneNode(true);
+      if (masterSectPr) masterBody.insertBefore(imported, masterSectPr);
+      else masterBody.appendChild(imported);
+    }
+  }
+
+  const mergedXml = new XMLSerializer().serializeToString(masterDoc);
+  masterZip.file('word/document.xml', mergedXml);
+  return masterZip.generateAsync({ type: 'uint8array' });
+}
+
 export async function buildPeriodZipBytes(templateArrayBuffer, records, config = {}) {
   const monthIdx = Object.fromEntries(THAI_MONTHS.map((m, i) => [m, i + 1]));
   const sorted = [...records].sort((a, b) => {
