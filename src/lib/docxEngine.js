@@ -283,8 +283,29 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
   const fullDate = `วันที่ ${day} ${month} พ.ศ. ${year}`;
 
   // 1. Replace dates, doc code, student count, money text & baht words across all paragraphs
+  const forceRunNotBold = (r) => {
+    const rPr = getOrCreateChild(xmlDoc, r, 'rPr', true);
+    for (const b of directChildren(rPr, 'b')) rPr.removeChild(b);
+    for (const bCs of directChildren(rPr, 'bCs')) rPr.removeChild(bCs);
+    const bOff = xmlDoc.createElementNS(W_NS, 'w:b');
+    bOff.setAttributeNS(W_NS, 'w:val', '0');
+    const bCsOff = xmlDoc.createElementNS(W_NS, 'w:bCs');
+    bCsOff.setAttributeNS(W_NS, 'w:val', '0');
+    rPr.appendChild(bOff);
+    rPr.appendChild(bCsOff);
+  };
+
   for (const p of allParagraphs) {
-    replaceTextSpan(p, DATE_PATTERN, fullDate);
+    const dateHits = replaceTextSpan(p, DATE_PATTERN, fullDate);
+    if (dateHits > 0) {
+      const pIsDate = getParagraphText(p).trim().startsWith('วันที่');
+      // Explicitly disable bold on every run containing "วันที่ ..." so Word never inherits bold from style or leading spaces
+      for (const r of directChildren(p, 'r')) {
+        if (pIsDate || (r.textContent || '').includes('วันที่')) {
+          forceRunNotBold(r);
+        }
+      }
+    }
     replaceTextSpan(p, DOC_CODE_PATTERN, `(บค.${docCode})`);
     replaceTextSpan(p, STUDENT_COUNT_PATTERN, (_m, g1, g2) => `${g1}${students}${g2}`);
     replaceTextSpan(p, AMOUNT_PATTERN, (_m, g1, g2) => `${g1}${totalDisplay}${g2}`);
@@ -418,12 +439,9 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
       tNodes[0].textContent = cleaned;
       for (let i = 1; i < tNodes.length; i++) tNodes[i].textContent = '';
     }
-    // Strip any stray <w:b> / <w:bCs> from leading-space runs so dates, names, and signature lines are ALWAYS regular (non-bold)
+    // Explicitly disable bold on all runs of centered signature/name/date lines
     for (const r of directChildren(p, 'r')) {
-      const rPr = directChildren(r, 'rPr')[0];
-      if (!rPr) continue;
-      for (const b of directChildren(rPr, 'b')) rPr.removeChild(b);
-      for (const bCs of directChildren(rPr, 'bCs')) rPr.removeChild(bCs);
+      forceRunNotBold(r);
     }
     const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
     const jc = getOrCreateChild(xmlDoc, pPr, 'jc');
