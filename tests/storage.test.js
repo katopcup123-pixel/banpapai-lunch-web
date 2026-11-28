@@ -18,10 +18,12 @@ describe('storage (LocalStorage fallback & PIN auth)', () => {
     store = createStore(null, createMemoryStorage());
   });
 
-  it('seeds 24 default menus and default config in local mode', async () => {
+  it('seeds default menus, Nov 2569 documents, and 64-student config in local mode', async () => {
     expect(store.mode).toBe('local');
     const menus = await store.getMenus();
-    expect(menus).toHaveLength(24);
+    expect(menus.length).toBeGreaterThanOrEqual(42);
+    const docs = await store.getDocuments();
+    expect(docs).toHaveLength(20);
     const cfg = await store.getConfig();
     expect(cfg.default_students).toBe(64);
   });
@@ -50,10 +52,11 @@ describe('storage (LocalStorage fallback & PIN auth)', () => {
 
     await store.markDirectorChecked(saved.id, true);
     const docs = await store.getDocuments();
-    expect(docs).toHaveLength(1);
-    expect(docs[0].director_checked).toBe(true);
+    const found = docs.find((d) => d.id === saved.id);
+    expect(found.director_checked).toBe(true);
 
+    const beforeCount = docs.length;
     await store.deleteDocument(saved.id);
-    expect(await store.getDocuments()).toHaveLength(0);
+    expect(await store.getDocuments()).toHaveLength(beforeCount - 1);
   });
 });

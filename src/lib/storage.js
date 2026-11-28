@@ -1,13 +1,14 @@
 import { DEFAULT_CONFIG } from '../data/defaultConfig.js';
 import { DEFAULT_MENUS } from '../data/defaultMenus.js';
+import { DEFAULT_DOCUMENTS } from '../data/defaultDocuments.js';
 import { MARKET_PRICES } from '../data/marketPrices.js';
 import { THAI_MONTHS } from './money.js';
 
 const LS_KEYS = {
-  config: 'banpapai_lunch_config_v2',
-  menus: 'banpapai_lunch_menus_v2',
-  prices: 'banpapai_lunch_prices_v2',
-  docs: 'banpapai_lunch_docs_v2',
+  config: 'banpapai_lunch_config_v3',
+  menus: 'banpapai_lunch_menus_v3',
+  prices: 'banpapai_lunch_prices_v3',
+  docs: 'banpapai_lunch_docs_v3',
 };
 
 export async function hashPin(pin) {
@@ -160,7 +161,7 @@ export function createStore(firebaseConfig = null, storageBackend = globalThis.l
         console.warn('Firestore getDocuments fallback:', err);
       }
     }
-    return sortDocuments(readLS(LS_KEYS.docs, []));
+    return sortDocuments(readLS(LS_KEYS.docs, DEFAULT_DOCUMENTS));
   }
 
   async function saveDocument(record) {

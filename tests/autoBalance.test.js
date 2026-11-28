@@ -36,7 +36,7 @@ describe('autoBalance engine (50-75 students, zero remainder)', () => {
         checked++;
       }
     }
-    expect(checked).toBe(24 * 26);
+    expect(checked).toBe(DEFAULT_MENUS.length * 26);
   });
 
   it('rebalances user-edited items back to exact 0.00 remainder', () => {

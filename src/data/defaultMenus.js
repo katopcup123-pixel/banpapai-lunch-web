@@ -2898,5 +2898,1536 @@ export const DEFAULT_MENUS = [
       }
     ],
     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Phanaeng_nuea_rat_khao.jpg/500px-Phanaeng_nuea_rat_khao.jpg"
+  },
+  {
+    "id": "nov-01",
+    "name": "พะโล้หมู | ผัดผักบุ้งจีน | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อหมูสามชั้น/สันคอ",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "เต้าหู้พวง",
+        "qty": "3",
+        "unit": "ถุง",
+        "price": 30.0,
+        "note": ""
+      },
+      {
+        "name": "ผงพะโล้",
+        "qty": "2",
+        "unit": "ห่อ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "ผักบุ้งจีน",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 40.0,
+        "note": ""
+      },
+      {
+        "name": "กระเทียม",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 80.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วดำหวาน",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง/ส้ม/แตงโม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 32.8,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-02",
+    "name": "พะแนงไก่ | ไข่ต้ม | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍛",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Phanaeng_nuea_rat_khao.jpg/500px-Phanaeng_nuea_rat_khao.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้ออกไก่",
+        "qty": "4.5",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงพะแนง",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "กะทิ",
+        "qty": "3",
+        "unit": "กล่อง",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือพวง",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 80.0,
+        "note": ""
+      },
+      {
+        "name": "ใบมะกรูดและพริกชี้ฟ้า",
+        "qty": "2",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ส้มเขียวหวาน)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 58.4,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-03",
+    "name": "ต้มข่าไก่ | ไข่เจียว | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Flickr_preppybyday_4711943668--Tom_kha_gai.jpg/500px-Flickr_preppybyday_4711943668--Tom_kha_gai.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อสะโพกไก่",
+        "qty": "4.5",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "กะทิ",
+        "qty": "3",
+        "unit": "กล่อง",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "เห็ดฟาง/เห็ดนางฟ้า",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 90.0,
+        "note": ""
+      },
+      {
+        "name": "ข่า ตะไคร้ ใบมะกรูด",
+        "qty": "3",
+        "unit": "มัด",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "มะนาว",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 23.25,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-04",
+    "name": "ผัดกระเพราหมู | ไข่เจียว | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ข้าว/ผัด",
+    "emoji": "🍳",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg/500px-Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "หมูสับ",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ใบกะเพรา",
+        "qty": "4",
+        "unit": "กำ",
+        "price": 10.0,
+        "note": ""
+      },
+      {
+        "name": "ถั่วฝักยาว",
+        "qty": "1.5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "พริกและกระเทียม",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 80.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (มะม่วง/ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 40.75,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-05",
+    "name": "ส้มตำไทย | ไก่ปั้นก้อนทอด | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ยำ/ส้มตำ/อีสาน",
+    "emoji": "🥗",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Som_tam_pu.jpg/500px-Som_tam_pu.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "อกไก่บด (ทำไก่ปั้นก้อนทอด)",
+        "qty": "4.5",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "qty": "2",
+        "unit": "ถุง",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "มะละกอดิบ",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 30.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเทศและถั่วฝักยาว",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "ถั่วลิสงคั่วและกุ้งแห้ง",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 200.0,
+        "note": ""
+      },
+      {
+        "name": "มะนาว",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "2",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ผักสดเคียง (กะหล่ำปลี/แตงกวา)",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 65.5,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-06",
+    "name": "ข้าวผัดสามสีหมู | ลูกชิ้นหมู | ผลไม้ตามฤดูกาล",
+    "category": "ข้าว/ผัด",
+    "emoji": "🍛",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Thaifriedrice.jpg/500px-Thaifriedrice.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อหมูสันนอก",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ลูกชิ้นหมู",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "1",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ผักสามสี (แครอท ข้าวโพด ถั่วลันเตา)",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 80.0,
+        "note": ""
+      },
+      {
+        "name": "ต้นหอมผักชี",
+        "qty": "3",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "แตงกวา",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 30.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แคนตาลูป/แตงโม)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": -6.5,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-07",
+    "name": "น้ำพริกกะปิ | ไข่เจียวชะอม | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ยำ/ส้มตำ/อีสาน",
+    "emoji": "🍳",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/FoodOmelete.jpg/500px-FoodOmelete.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "3",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ชะอม",
+        "qty": "6",
+        "unit": "กำ",
+        "price": 20.0,
+        "note": ""
+      },
+      {
+        "name": "กะปิอย่างดี",
+        "qty": "1",
+        "unit": "กระปุก",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "ปลาทูทอด",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "ผักสดและผักต้ม (แตงกวา มะเขือเปราะ ถั่วฝักยาว)",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "มะนาวและพริกขี้หนู",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "2",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (กล้วยน้ำว้า/ส้ม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 19.4,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-08",
+    "name": "แกงเขียวหวานไก่ | ไข่เจียว | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Thai_green_chicken_curry_and_roti.jpg/500px-Thai_green_chicken_curry_and_roti.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้ออกไก่",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "กะทิ",
+        "qty": "3",
+        "unit": "กล่อง",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงเขียวหวาน",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเปราะและมะเขือพวง",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "ใบโหระพาและพริกชี้ฟ้า",
+        "qty": "3",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แก้วมังกร)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 54.25,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-09",
+    "name": "แกงจืดไข่น้ำ | ผัดผักบุ้งจีนหมูสับ | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "หมูสับ",
+        "qty": "3.5",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ผักบุ้งจีน",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 40.0,
+        "note": ""
+      },
+      {
+        "name": "ผักกาดขาวและแครอท",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "เต้าหู้ไข่",
+        "qty": "8",
+        "unit": "หลอด",
+        "price": 12.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ต้นหอมผักชีและกระเทียม",
+        "qty": "3",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แคนตาลูป/ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 23.25,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-10",
+    "name": "ขนมจีนน้ำยากะทิปลานิล | ไข่ต้ม | ผลไม้ตามฤดูกาล",
+    "category": "ก๋วยเตี๋ยว/เส้น",
+    "emoji": "🍜",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Khanom_Chin_-_Thai_rice_noodles.JPG/500px-Khanom_Chin_-_Thai_rice_noodles.JPG",
+    "items": [
+      {
+        "name": "เส้นขนมจีน",
+        "qty": "8",
+        "unit": "กิโลกรัม",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อปลานิล",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 120.0,
+        "note": ""
+      },
+      {
+        "name": "ลูกชิ้นปลา",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 120.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่ (ต้ม)",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "กะทิ",
+        "qty": "3",
+        "unit": "กล่อง",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงน้ำยาและกระชาย",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 100.0,
+        "note": ""
+      },
+      {
+        "name": "ผักสดเคียง (ถั่วงอก ถั่วฝักยาว กะหล่ำปลี)",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 40.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (องุ่น/ส้ม)",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 4.0,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-11",
+    "name": "ต้มยำไก่ | ไข่เจียว | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Tom_yam_kung_maphrao_on_nam_khon.jpg/500px-Tom_yam_kung_maphrao_on_nam_khon.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อสะโพกไก่",
+        "qty": "4.5",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "เห็ดฟาง/เห็ดนางฟ้า",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 90.0,
+        "note": ""
+      },
+      {
+        "name": "เครื่องต้มยำ (ข่า ตะไคร้ ใบมะกรูด)",
+        "qty": "3",
+        "unit": "มัด",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเทศและหอมแดง",
+        "qty": "1.5",
+        "unit": "กิโลกรัม",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "มะนาว",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 42.6,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-12",
+    "name": "น้ำพริกอ่อง | ผัดผักรวมมิตร | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ยำ/ส้มตำ/อีสาน",
+    "emoji": "🥗",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2008-06-14ThaiRestaurant03.jpg/500px-2008-06-14ThaiRestaurant03.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "หมูสับ",
+        "qty": "3.5",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเทศสีดา",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงน้ำพริกอ่อง",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "ผักรวมมิตร (กะหล่ำดอก บรอกโคลี แครอท ข้าวโพดอ่อน)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 65.0,
+        "note": ""
+      },
+      {
+        "name": "แตงกวาและกะหล่ำปลีสด",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แตงโม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 27.8,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-13",
+    "name": "แกงเผ็ดกะทิไก่ | ไข่ต้ม | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Kaeng_phet_mu.jpg/500px-Kaeng_phet_mu.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้ออกไก่",
+        "qty": "4.5",
+        "unit": "กิโลกรัม",
+        "price": 110.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "กะทิ",
+        "qty": "3",
+        "unit": "กล่อง",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงเผ็ด",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเปราะและหน่อไม้/ฟักทอง",
+        "qty": "2.5",
+        "unit": "กิโลกรัม",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ใบโหระพาและใบมะกรูด",
+        "qty": "3",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แตงโม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 40.9,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-14",
+    "name": "ลาบหมู | แกงจืดไข่น้ำ | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ยำ/ส้มตำ/อีสาน",
+    "emoji": "🥗",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/LaoFood_LarbNeua.JPG/500px-LaoFood_LarbNeua.JPG",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "หมูสับ",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ข้าวคั่วและพริกป่น",
+        "qty": "2",
+        "unit": "ถุง",
+        "price": 25.0,
+        "note": ""
+      },
+      {
+        "name": "หอมแดง ต้นหอม ผักชีฝรั่ง สะระแหน่",
+        "qty": "4",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "มะนาว",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 60.0,
+        "note": ""
+      },
+      {
+        "name": "ผักกาดขาวและแครอท",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง/แอปเปิล)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 39.5,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-15",
+    "name": "ข้าวหมูแดง | ผลไม้ตามฤดูกาล",
+    "category": "ข้าว/ผัด",
+    "emoji": "🍗",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Khao_mu_krop_mu_daeng.jpg/500px-Khao_mu_krop_mu_daeng.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อหมูสันนอก (ทำหมูแดง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "กุนเชียง",
+        "qty": "1.5",
+        "unit": "กิโลกรัม",
+        "price": 200.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่ (ต้ม)",
+        "qty": "1",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "ผงทำหมูแดงและน้ำราดหมูแดง",
+        "qty": "3",
+        "unit": "ห่อ",
+        "price": 25.0,
+        "note": ""
+      },
+      {
+        "name": "แตงกวาและต้นหอม",
+        "qty": "2",
+        "unit": "กิโลกรัม",
+        "price": 35.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แตงโม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 15.8,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-16",
+    "name": "แกงจืดเต้าหู้หมูสับ | ไข่เจียวทรงเครื่อง | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "หมูสับ",
+        "qty": "3.5",
+        "unit": "กิโลกรัม",
+        "price": 180.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "เต้าหู้ไข่",
+        "qty": "10",
+        "unit": "หลอด",
+        "price": 12.0,
+        "note": ""
+      },
+      {
+        "name": "ผักกาดขาว แครอท เห็ดหอม",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเทศและหอมใหญ่ (ใส่ไข่เจียว)",
+        "qty": "1.5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 54.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "ต้นหอมผักชี",
+        "qty": "3",
+        "unit": "กำ",
+        "price": 15.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แตงโม)",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 7.8,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-17",
+    "name": "ไข่ลูกเขย | ผัดเปรี้ยวหวาน | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "ข้าว/ผัด",
+    "emoji": "🍳",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Making_Stir-Fry_%283286445383%29.jpg/500px-Making_Stir-Fry_%283286445383%29.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "3",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อหมู/อกไก่ (ผัดเปรี้ยวหวาน)",
+        "qty": "3",
+        "unit": "กิโลกรัม",
+        "price": 150.0,
+        "note": ""
+      },
+      {
+        "name": "สับปะรด แตงกวา มะเขือเทศ หอมใหญ่",
+        "qty": "3.5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "ซอสมะเขือเทศ",
+        "qty": "2",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "มะขามเปียกและหอมแดงเจียว",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 70.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "2",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 29.25,
+        "note": ""
+      }
+    ]
+  },
+  {
+    "id": "nov-18",
+    "name": "แกงส้ม | ไข่เจียวทรงเครื่อง | ข้าวสวยขาว | ผลไม้ตามฤดูกาล",
+    "category": "แกง/ต้ม",
+    "emoji": "🍲",
+    "baseStudents": 64,
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Kaeng_phet_mu.jpg/500px-Kaeng_phet_mu.jpg",
+    "items": [
+      {
+        "name": "ข้าวสาร",
+        "qty": "5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "เนื้อปลาทับทิม/ปลานิล (แกงส้ม)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 120.0,
+        "note": ""
+      },
+      {
+        "name": "ไข่ไก่",
+        "qty": "2",
+        "unit": "แผง",
+        "price": 125.0,
+        "note": ""
+      },
+      {
+        "name": "พริกแกงส้ม",
+        "qty": "0.5",
+        "unit": "กิโลกรัม",
+        "price": 140.0,
+        "note": ""
+      },
+      {
+        "name": "ผักแกงส้ม (ผักกาดขาว ถั่วฝักยาว หัวไชเท้า มะละกอ)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมะขามเปียก",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 45.0,
+        "note": ""
+      },
+      {
+        "name": "มะเขือเทศและหอมใหญ่ (ใส่ไข่เจียว)",
+        "qty": "1.5",
+        "unit": "กิโลกรัม",
+        "price": 50.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำมันพืช",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำปลา",
+        "qty": "1",
+        "unit": "ขวด",
+        "price": 36.0,
+        "note": ""
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "qty": "1",
+        "unit": "กิโลกรัม",
+        "price": 55.0,
+        "note": ""
+      },
+      {
+        "name": "ผลไม้ตามฤดูกาล (แอปเปิล/ฝรั่ง)",
+        "qty": "4",
+        "unit": "กิโลกรัม",
+        "price": 58.0,
+        "note": ""
+      }
+    ]
   }
 ];
