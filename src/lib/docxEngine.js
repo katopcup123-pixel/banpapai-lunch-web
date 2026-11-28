@@ -160,10 +160,10 @@ function setCellLines(xmlDoc, cell, lines, opts = {}) {
     p.appendChild(pPr);
 
     const r = xmlDoc.createElementNS(W_NS, 'w:r');
-    if (sampleRPr && opts.bold === undefined) {
+    if (sampleRPr && opts.bold === undefined && opts.sizeHalfPt === undefined) {
       r.appendChild(sampleRPr.cloneNode(true));
     }
-    styleRun(xmlDoc, r, { bold: opts.bold ?? null });
+    styleRun(xmlDoc, r, { bold: opts.bold ?? null, sizeHalfPt: opts.sizeHalfPt ?? FONT_SIZE_HALF_PT });
 
     const t = xmlDoc.createElementNS(W_NS, 'w:t');
     if (line.startsWith(' ') || line.endsWith(' ') || line === '\u00a0') {
@@ -327,18 +327,18 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
     }
   }
 
-  // 3. Update Menu cells in Tables 1, 2, 3
+  // 3. Update Menu cells in Tables 1, 2, 3 (15pt in Tables 2 & 3 so Thai menu words never break mid-word)
   const menuTargets = [
-    [1, 1, 1],
-    [2, 1, 1],
-    [3, 2, 1],
+    [1, 1, 1, '32'],
+    [2, 1, 1, '30'],
+    [3, 2, 1, '30'],
   ];
-  for (const [tIdx, rIdx, cIdx] of menuTargets) {
+  for (const [tIdx, rIdx, cIdx, sz] of menuTargets) {
     if (tables[tIdx]) {
       const rows = getTableRows(tables[tIdx]);
       if (rows[rIdx]) {
         const cells = getRowCells(rows[rIdx]);
-        if (cells[cIdx]) setCellLines(xmlDoc, cells[cIdx], menuLines);
+        if (cells[cIdx]) setCellLines(xmlDoc, cells[cIdx], menuLines, { sizeHalfPt: sz });
       }
     }
   }
@@ -432,16 +432,23 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
   }
 
   // 6. Polish spacing, signature alignment, and page break before "หมายเหตุ"
-  const centerParagraphClean = (p, { spaceBefore = null } = {}) => {
+  const centerParagraphClean = (p, { spaceBefore = null, sizeHalfPt = null } = {}) => {
     const tNodes = descendants(p, 't');
     if (tNodes.length) {
       const cleaned = tNodes.map((t) => t.textContent || '').join('').trim();
       tNodes[0].textContent = cleaned;
       for (let i = 1; i < tNodes.length; i++) tNodes[i].textContent = '';
     }
-    // Explicitly disable bold on all runs of centered signature/name/date lines
+    // Explicitly disable bold on all runs of centered signature/name/date lines, and apply exact pt size if specified
     for (const r of directChildren(p, 'r')) {
       forceRunNotBold(r);
+      if (sizeHalfPt) {
+        const rPr = getOrCreateChild(xmlDoc, r, 'rPr', true);
+        const sz = getOrCreateChild(xmlDoc, rPr, 'sz');
+        sz.setAttributeNS(W_NS, 'w:val', sizeHalfPt);
+        const szCs = getOrCreateChild(xmlDoc, rPr, 'szCs');
+        szCs.setAttributeNS(W_NS, 'w:val', sizeHalfPt);
+      }
     }
     const pPr = getOrCreateChild(xmlDoc, p, 'pPr', true);
     const jc = getOrCreateChild(xmlDoc, pPr, 'jc');
@@ -474,7 +481,7 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
     }
   }
 
-  // Center-align all signature blocks in Table 0 (Rows 4, 9, 10) cleanly without uneven leading spaces
+  // Center-align all signature blocks in Table 0 (Rows 4, 9, 10) at 14pt (28 half-pt) cleanly
   if (tables[0]) {
     const t0Rows = getTableRows(tables[0]);
     for (const rIdx of [4, 9, 10]) {
@@ -489,17 +496,17 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
             /^\([^)]+\)$/.test(txt) ||
             txt.startsWith('วันที่ ')
           ) {
-            centerParagraphClean(p);
+            centerParagraphClean(p, { sizeHalfPt: '28' });
           }
         }
       }
     }
   }
 
-  // 7. Widen ingredient-name columns & ensure "จำนวน" header in Table 3 and row numbers in Table 4 never wrap
+  // 7. Widen menu & ingredient columns so Thai menu words ("ไข่เจียวทรงเครื่อง", "ผลไม้ตามฤดูกาล") never break mid-word
   if (tables[1]) setTableColumnWidths(xmlDoc, tables[1], [460, 2300, 4200, 2100]);
-  if (tables[2]) setTableColumnWidths(xmlDoc, tables[2], [380, 1450, 3250, 1450, 1150, 1300, 620]);
-  if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [500, 1620, 3000, 960, 1020, 1150, 1250]);
+  if (tables[2]) setTableColumnWidths(xmlDoc, tables[2], [380, 1900, 2950, 1380, 1080, 1220, 590]);
+  if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [480, 1950, 2750, 960, 980, 1130, 1250]);
   if (tables[4]) setTableColumnWidths(xmlDoc, tables[4], [620, 3430, 1850, 1150, 1200, 817]);
 
   const outXml = new XMLSerializer().serializeToString(xmlDoc);
