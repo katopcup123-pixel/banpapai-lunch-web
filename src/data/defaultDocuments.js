@@ -14,91 +14,91 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อหมูสันคอ",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "เต้าหู้พวง",
         "qty": "3",
         "unit": "ถุง",
-        "price": 30.0,
+        "price": 30,
         "note": ""
       },
       {
         "name": "ผงพะโล้",
         "qty": "2",
         "unit": "ห่อ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "ผักบุ้งจีน",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 40.0,
+        "price": 40,
         "note": ""
       },
       {
         "name": "กระเทียม",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 80.0,
+        "price": 80,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซีอิ๊วดำหวาน",
         "qty": "1",
         "unit": "ขวด",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "ผลไม้ตามฤดูกาล",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 32.8,
+        "price": 33,
         "note": ""
       }
     ],
@@ -123,70 +123,70 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้ออกไก่",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "พริกแกงพะแนง",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "กะทิ",
         "qty": "3",
         "unit": "กล่อง",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "มะเขือพวง",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 80.0,
+        "price": 80,
         "note": ""
       },
       {
         "name": "ใบมะกรูด พริกชี้ฟ้า",
         "qty": "2",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 37,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 56,
         "note": ""
       },
       {
         "name": "ส้มเขียวหวาน",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 58.4,
+        "price": 58,
         "note": ""
       }
     ],
@@ -211,77 +211,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อสะโพกไก่",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "กะทิ",
         "qty": "3",
         "unit": "กล่อง",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "เห็ดฟาง/เห็ดนางฟ้า",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 90.0,
+        "price": 90,
         "note": ""
       },
       {
         "name": "ข่า ตะไคร้ ใบมะกรูด",
         "qty": "3",
         "unit": "มัด",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "มะนาว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 56,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 23.25,
+        "price": 23,
         "note": ""
       }
     ],
@@ -306,77 +306,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "หมูสับ",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "ใบกะเพรา",
         "qty": "4",
         "unit": "กำ",
-        "price": 10.0,
+        "price": 10,
         "note": ""
       },
       {
         "name": "ถั่วฝักยาว",
         "qty": "1.5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "พริกและกระเทียม",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 80.0,
+        "price": 80,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "ผลไม้ตามฤดูกาล",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 40.75,
+        "price": 41,
         "note": ""
       }
     ],
@@ -401,84 +401,84 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อไก่ชิ้น",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "แป้งทอดกรอบ",
         "qty": "2",
         "unit": "ถุง",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "มะละกอดิบ",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 30.0,
+        "price": 30,
         "note": ""
       },
       {
         "name": "มะเขือเทศ ถั่วฝักยาว",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ถั่วลิสงคั่ว กุ้งแห้ง",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 200.0,
+        "price": 200,
         "note": ""
       },
       {
         "name": "มะนาว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "2",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ผักสดเคียง",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 65.5,
+        "price": 66,
         "note": ""
       }
     ],
@@ -503,77 +503,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อหมูสันนอก",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ลูกชิ้นหมู",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "1",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 118,
         "note": ""
       },
       {
         "name": "ผักสามสี",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 80.0,
+        "price": 80,
         "note": ""
       },
       {
         "name": "ต้นหอมผักชี",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "แตงกวา",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 30.0,
+        "price": 30,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 47,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 46,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 38,
         "note": ""
       },
       {
         "name": "แคนตาลูป/แตงโม",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": -6.5,
+        "price": 1,
         "note": ""
       }
     ],
@@ -598,77 +598,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "3",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "ชะอม",
         "qty": "6",
         "unit": "กำ",
-        "price": 20.0,
+        "price": 20,
         "note": ""
       },
       {
         "name": "กะปิอย่างดี",
         "qty": "1",
         "unit": "กระปุก",
-        "price": 60.0,
+        "price": 61,
         "note": ""
       },
       {
         "name": "ปลาทูทอด",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "ผักสดและผักต้ม",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "มะนาว พริกขี้หนู",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "2",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 56,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "กล้วยน้ำว้า/ส้ม",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 19.4,
+        "price": 19,
         "note": ""
       }
     ],
@@ -693,77 +693,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้ออกไก่",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "กะทิ",
         "qty": "3",
         "unit": "กล่อง",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "พริกแกงเขียวหวาน",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "มะเขือเปราะ มะเขือพวง",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ใบโหระพา พริกชี้ฟ้า",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 56,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "แก้วมังกร",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 54.25,
+        "price": 54,
         "note": ""
       }
     ],
@@ -788,77 +788,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "หมูสับ",
         "qty": "3.5",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "ผักบุ้งจีน",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 40.0,
+        "price": 40,
         "note": ""
       },
       {
         "name": "ผักกาดขาวและแครอท",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "เต้าหู้ไข่",
         "qty": "8",
         "unit": "หลอด",
-        "price": 12.0,
+        "price": 12,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 56,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ต้นหอม ผักชี กระเทียม",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "แคนตาลูป/ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 23.25,
+        "price": 23,
         "note": ""
       }
     ],
@@ -883,63 +883,63 @@ export const DEFAULT_DOCUMENTS = [
         "name": "เส้นขนมจีน",
         "qty": "8",
         "unit": "กิโลกรัม",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "เนื้อปลานิล",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 120.0,
+        "price": 120,
         "note": ""
       },
       {
         "name": "ลูกชิ้นปลา",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 120.0,
+        "price": 120,
         "note": ""
       },
       {
         "name": "ไข่ไก่ (ต้ม)",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "กะทิ",
         "qty": "3",
         "unit": "กล่อง",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "พริกแกงน้ำยา กระชาย",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 100.0,
+        "price": 100,
         "note": ""
       },
       {
         "name": "ผักสดเคียง",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 40.0,
+        "price": 40,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "องุ่น/ส้ม",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 4.0,
+        "price": 4,
         "note": ""
       }
     ],
@@ -964,77 +964,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อสะโพกไก่",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "เห็ดฟาง/เห็ดนางฟ้า",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 90.0,
+        "price": 90,
         "note": ""
       },
       {
         "name": "เครื่องต้มยำ",
         "qty": "3",
         "unit": "มัด",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "มะเขือเทศและหอมแดง",
         "qty": "1.5",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "มะนาว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ฝรั่ง",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 42.6,
+        "price": 43,
         "note": ""
       }
     ],
@@ -1059,77 +1059,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "หมูสับ",
         "qty": "3.5",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "มะเขือเทศสีดา",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "พริกแกงน้ำพริกอ่อง",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "ผักรวมมิตร",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 65.0,
+        "price": 65,
         "note": ""
       },
       {
         "name": "แตงกวา กะหล่ำปลี",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "แตงโม",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 27.8,
+        "price": 28,
         "note": ""
       }
     ],
@@ -1154,70 +1154,70 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้ออกไก่",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "กะทิ",
         "qty": "3",
         "unit": "กล่อง",
-        "price": 70.0,
+        "price": 70,
         "note": ""
       },
       {
         "name": "พริกแกงเผ็ด",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "มะเขือเปราะ ฟักทอง",
         "qty": "2.5",
         "unit": "กิโลกรัม",
-        "price": 45.0,
+        "price": 46,
         "note": ""
       },
       {
         "name": "ใบโหระพา ใบมะกรูด",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 34,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "แตงโม",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 40.9,
+        "price": 41,
         "note": ""
       }
     ],
@@ -1242,70 +1242,70 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "หมูสับ",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "ข้าวคั่วและพริกป่น",
         "qty": "2",
         "unit": "ถุง",
-        "price": 25.0,
+        "price": 25,
         "note": ""
       },
       {
         "name": "ชุดผักลาบ หอมแดง",
         "qty": "4",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "มะนาว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "ผักกาดขาวและแครอท",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 53,
         "note": ""
       },
       {
         "name": "ฝรั่ง/แอปเปิล",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 39.5,
+        "price": 40,
         "note": ""
       }
     ],
@@ -1330,63 +1330,63 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อหมูสันนอก",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "กุนเชียง",
         "qty": "1.5",
         "unit": "กิโลกรัม",
-        "price": 200.0,
+        "price": 200,
         "note": ""
       },
       {
         "name": "ไข่ไก่ (ต้ม)",
         "qty": "1",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "ผงหมูแดง น้ำราด",
         "qty": "3",
         "unit": "ห่อ",
-        "price": 25.0,
+        "price": 25,
         "note": ""
       },
       {
         "name": "แตงกวาและต้นหอม",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 53,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "แตงโม",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 15.8,
+        "price": 16,
         "note": ""
       }
     ],
@@ -1411,77 +1411,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "หมูสับ",
         "qty": "3.5",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "เต้าหู้ไข่",
         "qty": "10",
         "unit": "หลอด",
-        "price": 12.0,
+        "price": 12,
         "note": ""
       },
       {
         "name": "ผักกาดขาว แครอท",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "มะเขือเทศ หอมใหญ่",
         "qty": "1.5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "ต้นหอมผักชี",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "แตงโม",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 7.8,
+        "price": 8,
         "note": ""
       }
     ],
@@ -1506,70 +1506,70 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "3",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "เนื้อหมู/อกไก่",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 150.0,
+        "price": 150,
         "note": ""
       },
       {
         "name": "ผักผัดเปรี้ยวหวาน",
         "qty": "3.5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ซอสมะเขือเทศ",
         "qty": "2",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "มะขามเปียก หอมเจียว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 70.0,
+        "price": 71,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "2",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 29.25,
+        "price": 29,
         "note": ""
       }
     ],
@@ -1594,77 +1594,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อหมูสันนอก",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 180.0,
+        "price": 180,
         "note": ""
       },
       {
         "name": "ลูกชิ้นหมู",
         "qty": "3",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "1",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 118,
         "note": ""
       },
       {
         "name": "ผักสามสี",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 80.0,
+        "price": 80,
         "note": ""
       },
       {
         "name": "ต้นหอมผักชี",
         "qty": "3",
         "unit": "กำ",
-        "price": 15.0,
+        "price": 15,
         "note": ""
       },
       {
         "name": "แตงกวา",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 30.0,
+        "price": 30,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 47,
         "note": ""
       },
       {
         "name": "ซีอิ๊วขาว",
         "qty": "1",
         "unit": "ขวด",
-        "price": 54.0,
+        "price": 46,
         "note": ""
       },
       {
         "name": "ซอสหอยนางรม",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 38,
         "note": ""
       },
       {
         "name": "แคนตาลูป/แตงโม",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": -6.5,
+        "price": 1,
         "note": ""
       }
     ],
@@ -1689,84 +1689,84 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อไก่ชิ้น",
         "qty": "4.5",
         "unit": "กิโลกรัม",
-        "price": 110.0,
+        "price": 110,
         "note": ""
       },
       {
         "name": "แป้งทอดกรอบ",
         "qty": "2",
         "unit": "ถุง",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "มะละกอดิบ",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 30.0,
+        "price": 30,
         "note": ""
       },
       {
         "name": "มะเขือเทศ ถั่วฝักยาว",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "ถั่วลิสงคั่ว กุ้งแห้ง",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 200.0,
+        "price": 200,
         "note": ""
       },
       {
         "name": "มะนาว",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 60.0,
+        "price": 60,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 54,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "2",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ผักสดเคียง",
         "qty": "2",
         "unit": "กิโลกรัม",
-        "price": 35.0,
+        "price": 35,
         "note": ""
       },
       {
         "name": "ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 65.5,
+        "price": 66,
         "note": ""
       }
     ],
@@ -1791,77 +1791,77 @@ export const DEFAULT_DOCUMENTS = [
         "name": "ข้าวสาร",
         "qty": "5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "เนื้อปลานิล",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 120.0,
+        "price": 120,
         "note": ""
       },
       {
         "name": "ไข่ไก่",
         "qty": "2",
         "unit": "แผง",
-        "price": 125.0,
+        "price": 125,
         "note": ""
       },
       {
         "name": "พริกแกงส้ม",
         "qty": "0.5",
         "unit": "กิโลกรัม",
-        "price": 140.0,
+        "price": 140,
         "note": ""
       },
       {
         "name": "ผักแกงส้มรวม",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "น้ำมะขามเปียก",
         "qty": "1",
         "unit": "ขวด",
-        "price": 45.0,
+        "price": 45,
         "note": ""
       },
       {
         "name": "มะเขือเทศ หอมใหญ่",
         "qty": "1.5",
         "unit": "กิโลกรัม",
-        "price": 50.0,
+        "price": 50,
         "note": ""
       },
       {
         "name": "น้ำมันพืช",
         "qty": "1",
         "unit": "ขวด",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "น้ำปลา",
         "qty": "1",
         "unit": "ขวด",
-        "price": 36.0,
+        "price": 36,
         "note": ""
       },
       {
         "name": "น้ำตาลปี๊บ",
         "qty": "1",
         "unit": "กิโลกรัม",
-        "price": 55.0,
+        "price": 55,
         "note": ""
       },
       {
         "name": "แอปเปิล/ฝรั่ง",
         "qty": "4",
         "unit": "กิโลกรัม",
-        "price": 58.0,
+        "price": 58,
         "note": ""
       }
     ],

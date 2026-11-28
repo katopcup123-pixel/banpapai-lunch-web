@@ -1,20 +1,21 @@
 import { parseNum, round2, trimNumber, calcItemsTotal } from './money.js';
 import { MARKET_PRICES, getScaleType } from '../data/marketPrices.js';
 
-const FRUIT_KEYWORDS = ['ฝรั่ง', 'แตงโม', 'ส้ม', 'กล้วย', 'แก้วมังกร', 'มันแกว', 'ฟักทอง', 'ถั่วเขียว', 'สาคู', 'เผือก'];
+const FRUIT_KEYWORDS = ['ฝรั่ง', 'แตงโม', 'ส้ม', 'กล้วย', 'แก้วมังกร', 'มันแกว', 'แคนตาลูป', 'ผลไม้', 'แอปเปิล', 'องุ่น', 'ฟักทอง', 'ถั่วเขียว', 'สาคู', 'เผือก'];
 const MEAT_KEYWORDS = ['เนื้อหมู', 'หมูสับ', 'หมู', 'อกไก่', 'เนื้อไก่', 'ไก่', 'ปลานิล', 'ตับหมู', 'ตับไก่', 'ลูกชิ้น'];
-const VEG_KEYWORDS = ['ฟักเขียว', 'ฟักทอง', 'คะน้า', 'ผักบุ้ง', 'กะหล่ำ', 'แตงกวา', 'ถั่วฝักยาว', 'แครอท', 'ผักกาด', 'หัวผักกาด', 'มะเขือ', 'ถั่วงอก', 'ตำลึง'];
+const VEG_KEYWORDS = ['ฟักเขียว', 'ฟักทอง', 'คะน้า', 'ผักบุ้ง', 'กะหล่ำ', 'แตงกวา', 'ถั่วฝักยาว', 'แครอท', 'ผักกาด', 'หัวผักกาด', 'มะเขือ', 'ถั่วงอก', 'ตำลึง', 'ผัก'];
+const SEASONING_KEYWORDS = ['น้ำปลา', 'ซีอิ๊ว', 'ซอส', 'น้ำมัน', 'น้ำตาล', 'เกลือ', 'น้ำส้ม', 'พริกป่น', 'ผง', 'กะทิ', 'มะขาม', 'กะปิ'];
 
-function snapPriceHalf(price) {
-  return Math.max(1, Math.round(price * 2) / 2);
+function snapWholeBaht(price) {
+  return Math.max(1, Math.round(price));
 }
 
 function snapWeight(qty, step = 0.25) {
   return Math.max(step, Math.round(qty / step) * step);
 }
 
-function isCleanHalfStep(n) {
-  return Math.abs(n * 2 - Math.round(n * 2)) < 1e-6;
+function isWholeInt(n) {
+  return Math.abs(n - Math.round(n)) < 1e-6;
 }
 
 function priorityScore(item) {
@@ -26,59 +27,65 @@ function priorityScore(item) {
   return 4;
 }
 
+function isSeasoning(item) {
+  const name = item.name || '';
+  return getScaleType(item.unit) === 'fixed' || SEASONING_KEYWORDS.some((k) => name.includes(k));
+}
+
 function getBounds(item, marketPrices) {
   const ref = marketPrices?.[item.name];
   if (ref) {
     return {
-      min: Math.max(1, snapPriceHalf(ref.min)),
-      max: Math.max(ref.min + 1, snapPriceHalf(ref.max)),
+      min: Math.max(1, Math.round(ref.min)),
+      max: Math.max(Math.round(ref.min) + 2, Math.round(ref.max)),
     };
   }
-  const p = snapPriceHalf(parseNum(item.price) || 10);
+  const p = snapWholeBaht(parseNum(item.price) || 10);
   return {
     min: Math.max(1, Math.round(p * 0.75)),
     max: Math.max(p + 5, Math.round(p * 1.3)),
   };
 }
 
-function ensureHalfMultipleAmounts(items) {
+// Ensure EVERY unit price is a whole integer baht AND every line amount (qty * price) is a whole integer baht
+function ensureWholeBahtLines(items) {
   for (const it of items) {
-    it.price = snapPriceHalf(it.price);
+    it.price = snapWholeBaht(it.price);
     const amt = round2(it.qty * it.price);
-    if (!isCleanHalfStep(amt)) {
+    if (!isWholeInt(amt)) {
       const st = getScaleType(it.unit);
       if (st === 'weight') {
-        // Make price whole integer if qty is 0.25/0.75, or snap qty to 0.5
-        const wholeP = Math.max(1, Math.round(it.price));
-        if (isCleanHalfStep(round2(it.qty * wholeP))) {
-          it.price = wholeP;
+        // Snap qty to 0.5 kg and make price even if needed, or snap qty to integer
+        const qHalf = snapWeight(it.qty, 0.5);
+        if (isWholeInt(round2(qHalf * it.price))) {
+          it.qty = qHalf;
+        } else if (isWholeInt(round2(qHalf * (it.price + 1)))) {
+          it.qty = qHalf;
+          it.price = it.price + 1;
         } else {
-          it.qty = snapWeight(it.qty, 0.5);
-          it.price = wholeP;
+          it.qty = Math.max(1, Math.round(it.qty));
         }
-      } else {
-        it.price = Math.max(1, Math.round(it.price));
       }
     }
   }
 }
 
 function solveZeroRemainder(workingItems, target, marketPrices) {
-  ensureHalfMultipleAmounts(workingItems);
+  ensureWholeBahtLines(workingItems);
   let relaxedPriceWarning = false;
 
   const weightCandidates = workingItems
     .filter((it) => getScaleType(it.unit) === 'weight' && !it.name.includes('เกลือ') && !it.name.includes('กระเทียม'))
     .sort((a, b) => priorityScore(a) - priorityScore(b));
 
-  // Pass 1: Coarse quantity adjustment (0.25 kg steps, keeping amount a 0.50 multiple)
+  // Pass 1: Coarse quantity adjustment (0.25 or 0.5 kg steps that keep line amount a whole integer baht)
   for (let iter = 0; iter < 60; iter++) {
     const diff = round2(target - calcItemsTotal(workingItems));
     if (Math.abs(diff) < 1e-6) break;
 
     let bestMove = null;
     for (const it of weightCandidates) {
-      const step = isCleanHalfStep(round2(0.25 * it.price)) ? 0.25 : 0.5;
+      const step = isWholeInt(round2(0.25 * it.price)) ? 0.25 : isWholeInt(round2(0.5 * it.price)) ? 0.5 : 1;
       const dir = diff > 0 ? 1 : -1;
       const nextQty = round2(it.qty + dir * step);
       if (nextQty < step) continue;
@@ -94,14 +101,14 @@ function solveZeroRemainder(workingItems, target, marketPrices) {
     bestMove.it.qty = bestMove.nextQty;
   }
 
-  // Pass 2: Fine weight adjustment (0.1 kg steps when price is multiple of 5 so delta is clean 0.50 multiple)
+  // Pass 2: Fine weight adjustment (0.1 kg steps when price is multiple of 10 -> clean integer baht delta)
   for (let iter = 0; iter < 30; iter++) {
     const diff = round2(target - calcItemsTotal(workingItems));
     if (Math.abs(diff) < 1e-6) break;
 
     let bestMove = null;
     for (const it of weightCandidates) {
-      if (!isCleanHalfStep(round2(0.1 * it.price))) continue;
+      if (!isWholeInt(round2(0.1 * it.price))) continue;
       const dir = diff > 0 ? 1 : -1;
       const nextQty = round2(it.qty + dir * 0.1);
       if (nextQty < 0.2) continue;
@@ -117,80 +124,70 @@ function solveZeroRemainder(workingItems, target, marketPrices) {
     bestMove.it.qty = bestMove.nextQty;
   }
 
-  // Pass 3: Exact single-item clean price adjustment (0.50 THB step) within market bounds
-  let diff = round2(target - calcItemsTotal(workingItems));
-  if (Math.abs(diff) >= 1e-6) {
-    const sorted = [...workingItems].sort((a, b) => {
-      const qa = a.qty === 1 ? 0 : a.qty === 2 ? 1 : 2;
-      const qb = b.qty === 1 ? 0 : b.qty === 2 ? 1 : 2;
-      if (qa !== qb) return qa - qb;
-      return priorityScore(a) - priorityScore(b);
-    });
+  // Pass 3: Distribute small ±1 / ±2 whole-baht adjustments across seasonings & qty=1 items!
+  let diff = Math.round(target - calcItemsTotal(workingItems));
+  if (diff !== 0) {
+    // Prefer seasonings with qty=1 first (e.g. น้ำปลา, ซีอิ๊วขาว, ซอส, น้ำมัน, น้ำตาล), then any qty=1 item
+    const unitOneItems = workingItems
+      .filter((it) => Math.abs(it.qty - 1) < 1e-6)
+      .sort((a, b) => {
+        const sa = isSeasoning(a) ? 0 : 1;
+        const sb = isSeasoning(b) ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        return priorityScore(a) - priorityScore(b);
+      });
 
-    const tryPriceAdjust = (enforceBounds) => {
-      for (const it of sorted) {
-        const deltaPrice = diff / it.qty;
-        const candidatePrice = round2(it.price + deltaPrice);
-        if (candidatePrice < 1) continue;
-        if (!isCleanHalfStep(candidatePrice)) continue;
-        const { min, max } = getBounds(it, marketPrices);
-        if (enforceBounds && (candidatePrice < min || candidatePrice > max)) continue;
-        const testSum = round2(
-          calcItemsTotal(workingItems) - round2(it.qty * it.price) + round2(it.qty * candidatePrice)
-        );
-        if (Math.abs(testSum - target) < 1e-6) {
-          it.price = candidatePrice;
-          return true;
+    // Spread ±1 baht across multiple seasonings so no single bottle jumps weirdly!
+    const spreadAdjust = (enforceBounds) => {
+      let guard = 0;
+      while (diff !== 0 && unitOneItems.length > 0 && guard < 200) {
+        let moved = false;
+        for (const it of unitOneItems) {
+          if (diff === 0) break;
+          const step = diff > 0 ? 1 : -1;
+          const nextP = it.price + step;
+          if (nextP < 1) continue;
+          const { min, max } = getBounds(it, marketPrices);
+          if (enforceBounds && (nextP < min || nextP > max)) continue;
+          it.price = nextP;
+          diff -= step;
+          moved = true;
         }
+        if (!moved) break;
+        guard++;
       }
-      return false;
     };
 
-    if (!tryPriceAdjust(true)) {
-      if (tryPriceAdjust(false)) {
-        relaxedPriceWarning = true;
-      }
+    spreadAdjust(true);
+    if (diff !== 0) {
+      spreadAdjust(false);
+      if (diff === 0) relaxedPriceWarning = true;
     }
   }
 
-  // Pass 4: Two-item clean price adjustment if still non-zero (e.g., all qty > 1 and diff is odd)
-  diff = round2(target - calcItemsTotal(workingItems));
-  if (Math.abs(diff) >= 1e-6) {
-    outer: for (let i = 0; i < workingItems.length; i++) {
-      const a = workingItems[i];
-      for (let stepA = -20; stepA <= 20; stepA++) {
-        if (stepA === 0) continue;
-        const newPa = round2(a.price + stepA * 0.5);
-        if (newPa < 1) continue;
-        const rem = round2(diff - round2(a.qty * newPa) + round2(a.qty * a.price));
-        for (let j = 0; j < workingItems.length; j++) {
-          if (i === j) continue;
-          const b = workingItems[j];
-          const newPb = round2(b.price + rem / b.qty);
-          if (newPb < 1 || !isCleanHalfStep(newPb)) continue;
-          const testSum = round2(
-            calcItemsTotal(workingItems)
-              - round2(a.qty * a.price) + round2(a.qty * newPa)
-              - round2(b.qty * b.price) + round2(b.qty * newPb)
-          );
-          if (Math.abs(testSum - target) < 1e-6) {
-            a.price = newPa;
-            b.price = newPb;
-            relaxedPriceWarning = true;
-            break outer;
-          }
+  // Pass 4: If still non-zero (e.g. no qty=1 item in menu), adjust whole-baht price on integer-qty item
+  diff = Math.round(target - calcItemsTotal(workingItems));
+  if (diff !== 0) {
+    for (const it of workingItems) {
+      if (isWholeInt(it.qty) && diff % it.qty === 0) {
+        const nextP = it.price + diff / it.qty;
+        if (nextP >= 1 && isWholeInt(nextP)) {
+          it.price = nextP;
+          diff = 0;
+          relaxedPriceWarning = true;
+          break;
         }
       }
     }
   }
 
-  // Pass 5: Guaranteed fallback — set one weight item qty to 1 and solve exact 0.50 price
-  diff = round2(target - calcItemsTotal(workingItems));
-  if (Math.abs(diff) >= 1e-6 && workingItems.length > 0) {
+  // Pass 5: Final guaranteed fallback — set one weight item qty=1 with whole-baht price
+  diff = Math.round(target - calcItemsTotal(workingItems));
+  if (diff !== 0 && workingItems.length > 0) {
     const anchor = weightCandidates[0] || workingItems[0];
-    const othersSum = round2(calcItemsTotal(workingItems) - round2(anchor.qty * anchor.price));
-    const needed = round2(target - othersSum);
-    if (needed >= 1 && isCleanHalfStep(needed)) {
+    const othersSum = Math.round(calcItemsTotal(workingItems) - round2(anchor.qty * anchor.price));
+    const needed = Math.round(target - othersSum);
+    if (needed >= 1) {
       anchor.qty = 1;
       anchor.price = needed;
       relaxedPriceWarning = true;
@@ -201,7 +198,7 @@ function solveZeroRemainder(workingItems, target, marketPrices) {
     name: it.name,
     qty: trimNumber(it.qty),
     unit: it.unit,
-    price: round2(it.price),
+    price: Math.round(it.price),
     note: it.note || '',
   }));
 
@@ -234,10 +231,9 @@ export function scaleAndBalanceMenu(
     } else if (st === 'discrete') {
       qty = Math.max(1, Math.round(baseQty * ratio));
     } else {
-      // fixed: keep integer >= 1 (scale only if baseQty >= 2)
       qty = baseQty >= 2 ? Math.max(1, Math.round(baseQty * ratio)) : Math.max(1, Math.round(baseQty));
     }
-    const price = snapPriceHalf(parseNum(it.price));
+    const price = snapWholeBaht(parseNum(it.price));
     return {
       name: String(it.name || '').trim(),
       qty,
@@ -260,7 +256,7 @@ export function rebalanceCurrentItems(items, targetBudget, marketPrices = MARKET
       name: String(it.name || '').trim(),
       qty,
       unit: String(it.unit || '').trim(),
-      price: snapPriceHalf(parseNum(it.price)),
+      price: snapWholeBaht(parseNum(it.price)),
       note: String(it.note || '').trim(),
     };
   });

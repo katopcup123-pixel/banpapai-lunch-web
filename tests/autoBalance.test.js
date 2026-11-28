@@ -30,8 +30,9 @@ describe('autoBalance engine (50-75 students, zero remainder)', () => {
           if (st === 'fixed' || st === 'discrete') {
             expect(Number.isInteger(q), `${menu.name} ${it.name} (${it.unit}) must be integer, got ${q}`).toBe(true);
           }
-          // Price must be clean 0.50 THB increments
-          expect(Math.abs((p * 2) - Math.round(p * 2)), `${menu.name} ${it.name} price ${p} must be 0.50 step`).toBeLessThan(1e-6);
+          // Price and line amount must be whole integer baht (NO satang!)
+          expect(Number.isInteger(p), `${menu.name} ${it.name} price ${p} must be whole baht`).toBe(true);
+          expect(Number.isInteger(round2(q * p)), `${menu.name} ${it.name} amount ${q * p} must be whole baht`).toBe(true);
         }
         checked++;
       }

@@ -426,7 +426,7 @@ export async function generateDocxBytes(templateArrayBuffer, payload, config = {
   if (tables[1]) setTableColumnWidths(xmlDoc, tables[1], [460, 2300, 4200, 2100]);
   if (tables[2]) setTableColumnWidths(xmlDoc, tables[2], [380, 1450, 3250, 1450, 1150, 1300, 620]);
   if (tables[3]) setTableColumnWidths(xmlDoc, tables[3], [520, 1650, 3150, 780, 1000, 1150, 1250]);
-  if (tables[4]) setTableColumnWidths(xmlDoc, tables[4], [450, 3600, 1850, 1150, 1200, 817]);
+  if (tables[4]) setTableColumnWidths(xmlDoc, tables[4], [620, 3430, 1850, 1150, 1200, 817]);
 
   const outXml = new XMLSerializer().serializeToString(xmlDoc);
   zip.file('word/document.xml', outXml);

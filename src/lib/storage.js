@@ -5,10 +5,10 @@ import { MARKET_PRICES } from '../data/marketPrices.js';
 import { THAI_MONTHS } from './money.js';
 
 const LS_KEYS = {
-  config: 'banpapai_lunch_config_v5',
-  menus: 'banpapai_lunch_menus_v5',
-  prices: 'banpapai_lunch_prices_v5',
-  docs: 'banpapai_lunch_docs_v5',
+  config: 'banpapai_lunch_config_v6',
+  menus: 'banpapai_lunch_menus_v6',
+  prices: 'banpapai_lunch_prices_v6',
+  docs: 'banpapai_lunch_docs_v6',
 };
 
 export async function hashPin(pin) {
