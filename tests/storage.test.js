@@ -23,7 +23,7 @@ describe('storage (LocalStorage fallback & PIN auth)', () => {
     const menus = await store.getMenus();
     expect(menus).toHaveLength(24);
     const cfg = await store.getConfig();
-    expect(cfg.default_students).toBe(62);
+    expect(cfg.default_students).toBe(64);
   });
 
   it('verifies teacher and director PINs via SHA-256', async () => {

@@ -10,7 +10,7 @@ export const DEFAULT_CONFIG = {
   "director_name": "นางสาวนภาพร คงแสนคำ",
   "director_position": "ผู้อำนวยการโรงเรียน",
   "inspector_chairman": "นางสาวนริศรา พืชผักหวาน",
-  "default_students": 62,
+  "default_students": 64,
   "default_budget_per_student": 27.0,
   "default_doc_code": "001/2570",
   "teacher_pin_hash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
