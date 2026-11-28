@@ -154,7 +154,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Khao_soi_nam_na.jpg/500px-Khao_soi_nam_na.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Bami_mu_daeng_kiao.JPG/500px-Bami_mu_daeng_kiao.JPG"
   },
   {
     "id": "menu-02",
@@ -283,7 +283,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Kuai-tiao_rat_na_mu.JPG/500px-Kuai-tiao_rat_na_mu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Kuai-tiao_rat_na_mu.JPG/500px-Kuai-tiao_rat_na_mu.JPG"
   },
   {
     "id": "menu-03",
@@ -426,7 +426,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/2017_0426_Khanom_chin_nam_ya_Ayutthaya_market_01.jpg/500px-2017_0426_Khanom_chin_nam_ya_Ayutthaya_market_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Khanom_Chin_-_Thai_rice_noodles.JPG/500px-Khanom_Chin_-_Thai_rice_noodles.JPG"
   },
   {
     "id": "menu-04",
@@ -562,7 +562,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/2017_0426_Mu_krop_phat_kaphrao_khai_dao_rat_khao_in_Ayutthaya.jpg/500px-2017_0426_Mu_krop_phat_kaphrao_khai_dao_rat_khao_in_Ayutthaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Thaifriedrice.jpg/500px-Thaifriedrice.jpg"
   },
   {
     "id": "menu-05",
@@ -712,7 +712,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Khao_man_kai_CM.jpg/500px-Khao_man_kai_CM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2013_Khao_man_kai_Chiang_Mai.jpg/500px-2013_Khao_man_kai_Chiang_Mai.jpg"
   },
   {
     "id": "menu-06",
@@ -827,7 +827,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Khua_Kling_Moo_Sab.jpg/500px-Khua_Kling_Moo_Sab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Khua_kling.JPG/500px-Khua_kling.JPG"
   },
   {
     "id": "menu-07",
@@ -956,7 +956,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Flickr_preppybyday_4711943668--Tom_kha_gai.jpg/500px-Flickr_preppybyday_4711943668--Tom_kha_gai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Flickr_preppybyday_4711943668--Tom_kha_gai.jpg/500px-Flickr_preppybyday_4711943668--Tom_kha_gai.jpg"
   },
   {
     "id": "menu-08",
@@ -1099,7 +1099,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tom_Yum_%28Hot_%26_Sour_Soup%29_with_Tofu_-_Thai_Pad_Thai_2025-12-03.jpg/500px-Tom_Yum_%28Hot_%26_Sour_Soup%29_with_Tofu_-_Thai_Pad_Thai_2025-12-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Tom_yam_kung_maphrao_on_nam_khon.jpg/500px-Tom_yam_kung_maphrao_on_nam_khon.jpg"
   },
   {
     "id": "menu-09",
@@ -1193,7 +1193,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Common_local_Thai_food._50%E0%B8%BF_%28baht%29_%3D_%241.50_%28pork%29_noodle_soup_in_Phuket%2C_Thailand.jpg/500px-Common_local_Thai_food._50%E0%B8%BF_%28baht%29_%3D_%241.50_%28pork%29_noodle_soup_in_Phuket%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Pork_intestine_with_blood_cake_soup.jpg/500px-Pork_intestine_with_blood_cake_soup.jpg"
   },
   {
     "id": "menu-10",
@@ -1280,7 +1280,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Pak_kanaa_moo_krob.jpg/500px-Pak_kanaa_moo_krob.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Making_Stir-Fry_%283286445383%29.jpg/500px-Making_Stir-Fry_%283286445383%29.jpg"
   },
   {
     "id": "menu-11",
@@ -1409,7 +1409,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/2017_0426_Mu_krop_phat_kaphrao_khai_dao_rat_khao_in_Ayutthaya.jpg/500px-2017_0426_Mu_krop_phat_kaphrao_khai_dao_rat_khao_in_Ayutthaya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg/500px-Basil_fried_crispy_pork_with_rice_-_Chiang_Mai_-_2017-07-11_%28002%29.jpg"
   },
   {
     "id": "menu-12",
@@ -1517,7 +1517,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2008-06-14ThaiRestaurant03.jpg/500px-2008-06-14ThaiRestaurant03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2008-06-14ThaiRestaurant03.jpg/500px-2008-06-14ThaiRestaurant03.jpg"
   },
   {
     "id": "menu-13",
@@ -1646,7 +1646,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2008-06-14ThaiRestaurant03.jpg/500px-2008-06-14ThaiRestaurant03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/2008-06-14ThaiRestaurant03.jpg/500px-2008-06-14ThaiRestaurant03.jpg"
   },
   {
     "id": "menu-14",
@@ -1747,7 +1747,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Making_Stir-Fry_%283286445383%29.jpg/500px-Making_Stir-Fry_%283286445383%29.jpg"
   },
   {
     "id": "menu-15",
@@ -1869,7 +1869,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Larb_Moo_-_Siam_Thai_Restaurant_-_Regina_%2830194553768%29.jpg/500px-Larb_Moo_-_Siam_Thai_Restaurant_-_Regina_%2830194553768%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/LaoFood_LarbNeua.JPG/500px-LaoFood_LarbNeua.JPG"
   },
   {
     "id": "menu-16",
@@ -2005,7 +2005,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/LaoFood_LarbNeua.JPG/500px-LaoFood_LarbNeua.JPG"
   },
   {
     "id": "menu-17",
@@ -2148,7 +2148,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Som_Tam_green_papaya_salad%2C_Bangkok%2C_Thailand.jpg/500px-Som_Tam_green_papaya_salad%2C_Bangkok%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Som_tam_pu.jpg/500px-Som_tam_pu.jpg"
   },
   {
     "id": "menu-18",
@@ -2235,7 +2235,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg"
   },
   {
     "id": "menu-19",
@@ -2343,7 +2343,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg"
   },
   {
     "id": "menu-20",
@@ -2472,7 +2472,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Clear_Soup_2018-04-02_%282%29.jpg/500px-Clear_Soup_2018-04-02_%282%29.jpg"
   },
   {
     "id": "menu-21",
@@ -2573,7 +2573,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Thai_green_chicken_curry_and_roti.jpg/500px-Thai_green_chicken_curry_and_roti.jpg"
   },
   {
     "id": "menu-22",
@@ -2674,7 +2674,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Kaeng_phet_mu.jpg/500px-Kaeng_phet_mu.jpg"
   },
   {
     "id": "menu-23",
@@ -2803,7 +2803,7 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Khao_mu_krop_mu_daeng.jpg/500px-Khao_mu_krop_mu_daeng.jpg"
   },
   {
     "id": "menu-24",
@@ -2897,6 +2897,6 @@ export const DEFAULT_MENUS = [
         "note": ""
       }
     ],
-    "photo": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=480&q=75"
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Phanaeng_nuea_rat_khao.jpg/500px-Phanaeng_nuea_rat_khao.jpg"
   }
 ];
