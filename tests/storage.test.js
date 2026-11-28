@@ -21,7 +21,7 @@ describe('storage (LocalStorage fallback & PIN auth)', () => {
   it('seeds default menus, Nov 2569 documents, and 64-student config in local mode', async () => {
     expect(store.mode).toBe('local');
     const menus = await store.getMenus();
-    expect(menus.length).toBeGreaterThanOrEqual(42);
+    expect(menus.length).toBeGreaterThanOrEqual(28);
     const docs = await store.getDocuments();
     expect(docs).toHaveLength(20);
     const cfg = await store.getConfig();

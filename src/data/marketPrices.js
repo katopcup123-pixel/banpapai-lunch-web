@@ -1066,13 +1066,6 @@ export const MARKET_PRICES = {
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },
-  "อกไก่บด (ทำไก่ปั้นก้อนทอด)": {
-    "default": 110.0,
-    "min": 88,
-    "max": 138,
-    "unit": "กิโลกรัม",
-    "scaleType": "weight"
-  },
   "เกลือ": {
     "default": 5.0,
     "min": 4,
@@ -1210,6 +1203,13 @@ export const MARKET_PRICES = {
     "default": 120.0,
     "min": 96,
     "max": 150,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เนื้อไก่ชิ้น": {
+    "default": 110.0,
+    "min": 88,
+    "max": 138,
     "unit": "กิโลกรัม",
     "scaleType": "weight"
   },

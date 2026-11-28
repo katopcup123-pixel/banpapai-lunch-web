@@ -405,7 +405,7 @@ export const DEFAULT_DOCUMENTS = [
         "note": ""
       },
       {
-        "name": "อกไก่บด (ทำไก่ปั้นก้อนทอด)",
+        "name": "เนื้อไก่ชิ้น",
         "qty": "4.5",
         "unit": "กิโลกรัม",
         "price": 110.0,
@@ -1693,7 +1693,7 @@ export const DEFAULT_DOCUMENTS = [
         "note": ""
       },
       {
-        "name": "อกไก่บด (ทำไก่ปั้นก้อนทอด)",
+        "name": "เนื้อไก่ชิ้น",
         "qty": "4.5",
         "unit": "กิโลกรัม",
         "price": 110.0,
