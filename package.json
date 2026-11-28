@@ -1,0 +1,23 @@
+{
+  "name": "banpapai-lunch-web",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "firebase": "^10.14.1",
+    "html2pdf.js": "^0.10.2",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}

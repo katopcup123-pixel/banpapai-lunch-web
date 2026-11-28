@@ -1,0 +1,957 @@
+export const WEIGHT_UNITS = new Set(['กิโลกรัม', 'ขีด', 'กรัม']);
+export const FIXED_UNITS = new Set(['ขวด', 'ถุง', 'ห่อ', 'กล่อง']);
+
+export function getScaleType(unit = '') {
+  const u = String(unit).trim();
+  if (WEIGHT_UNITS.has(u)) return 'weight';
+  if (FIXED_UNITS.has(u)) return 'fixed';
+  return 'discrete';
+}
+
+export const MARKET_PRICES = {
+  "กระชาย": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ขีด",
+    "scaleType": "weight"
+  },
+  "กระเทียม หัว": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กระเทียมเจียว": {
+    "default": 100.0,
+    "min": 80,
+    "max": 125,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กล้วยน้ำว้าสุก (หวีละ 15 ผล)": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "หวี",
+    "scaleType": "discrete"
+  },
+  "กล้วยหอม": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "หวี",
+    "scaleType": "discrete"
+  },
+  "กะทิ": {
+    "default": 70.0,
+    "min": 56,
+    "max": 88,
+    "unit": "กล่อง",
+    "scaleType": "fixed"
+  },
+  "กะทิกล่อง": {
+    "default": 95.0,
+    "min": 76,
+    "max": 119,
+    "unit": "กล่อง",
+    "scaleType": "fixed"
+  },
+  "กะปิ คุณภาพดี": {
+    "default": 140.0,
+    "min": 112,
+    "max": 175,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กะหล่ำ": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กะหล่ำปลี": {
+    "default": 30.5,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กุนเชียง": {
+    "default": 250.0,
+    "min": 200,
+    "max": 312,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "กุ้งแห้ง": {
+    "default": 250.0,
+    "min": 200,
+    "max": 312,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ขนมจีน": {
+    "default": 25.0,
+    "min": 20,
+    "max": 31,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ขมิ้น": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ขิงแก่": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ข่า ตะไคร้ ใบมะกรูด": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "มัด",
+    "scaleType": "discrete"
+  },
+  "ข้าวคั่ว": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "ข้าวสาร": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ข้าวสารเจ้าหุงข้าวสวย": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ข้าวโพดหวาน (ฝัก)": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ข้าวโพดอ่อน": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "คะน้า": {
+    "default": 22.0,
+    "min": 18,
+    "max": 28,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ซอยหอยนางรม": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ซอสหอยนางรม": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ซีอิ๊วขาว": {
+    "default": 54.0,
+    "min": 43,
+    "max": 68,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ซีอิ๊วดำ": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ซุปก้อน หมู": {
+    "default": 9.0,
+    "min": 7,
+    "max": 14.0,
+    "unit": "ก้อน",
+    "scaleType": "discrete"
+  },
+  "ซุปก้อน ไก่": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ก้อน",
+    "scaleType": "discrete"
+  },
+  "ซุปก้อนไก่": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ก้อน",
+    "scaleType": "discrete"
+  },
+  "ซุปทำก๋วยเตี๋ยวฟ้าไทย": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "ตับหมู": {
+    "default": 170.0,
+    "min": 136,
+    "max": 212,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ตับไก่": {
+    "default": 90.0,
+    "min": 72,
+    "max": 112,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ตำลึง": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "มัด",
+    "scaleType": "discrete"
+  },
+  "ต้นหอม": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ต้นหอม ผักชีฝรั่ง ผักชี": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วงอก": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วฝักยาว": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วฝักยาว ดิบ": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วลันเตา ฝักอ่อน": {
+    "default": 66.0,
+    "min": 53,
+    "max": 82,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วลิสง คั่ว": {
+    "default": 90.0,
+    "min": 72,
+    "max": 112,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ถั่วเขียวซีก": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลกรวด": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลทราย": {
+    "default": 26.0,
+    "min": 21,
+    "max": 32,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลทราย ขาว": {
+    "default": 25.0,
+    "min": 20,
+    "max": 31,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลปิ๊บ": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลปีก/น้ำตาลปิ๊บ": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำตาลปี๊บ": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "น้ำปลา": {
+    "default": 36.0,
+    "min": 29,
+    "max": 45,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "น้ำปลาดี": {
+    "default": 36.0,
+    "min": 29,
+    "max": 45,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "น้ำพริกพะแนง": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ขีด",
+    "scaleType": "weight"
+  },
+  "น้ำพริกแกงแดง": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ขีด",
+    "scaleType": "weight"
+  },
+  "น้ำมันถั่วเหลือง": {
+    "default": 56.0,
+    "min": 45,
+    "max": 70,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "น้ำมันปาล์มโอเลอิน": {
+    "default": 56.0,
+    "min": 45,
+    "max": 70,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "น้ำส้มสายชู": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ปลานิล": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักกาดขาว": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักกาดหอม": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักขึ้นฉ่าย/ชีจีน": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักคะน้า": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ผักชี": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ผักชีพร้อมราก": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ผักบุ้ง": {
+    "default": 38.5,
+    "min": 31,
+    "max": 48,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ฝรั่ง": {
+    "default": 50.0,
+    "min": 40,
+    "max": 62,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกขี้หนู": {
+    "default": 120.0,
+    "min": 96,
+    "max": 150,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกขี้หนูป่น": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ขีด",
+    "scaleType": "weight"
+  },
+  "พริกชีฟ้า": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกชี้ฟ้า": {
+    "default": 100.0,
+    "min": 80,
+    "max": 125,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกชี้ฟ้าแดง": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกป่น": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "พริกแกงเขียวหวาน": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกแกงเผ็ด": {
+    "default": 100.0,
+    "min": 80,
+    "max": 125,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "พริกไทยป่น": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "ฟักทอง": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ฟักทองหั่นชิ้น": {
+    "default": 50.5,
+    "min": 40,
+    "max": 63,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ฟักเขียว": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะขามเปียก": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะนาว": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ลูก",
+    "scaleType": "discrete"
+  },
+  "มะพร้าวทึนทึก": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะม่วงหิมพานต์ ยอด": {
+    "default": 100.0,
+    "min": 80,
+    "max": 125,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะละกอ ดิบ": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือพวง": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือเทศ": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือเปราะ": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มะเขือเปาะ": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มันเทศ": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "มันแกว": {
+    "default": 55.0,
+    "min": 44,
+    "max": 69,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ลูกชิ้นปลา": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ลูกชิ้นปลา (2)": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "สาคู": {
+    "default": 20.0,
+    "min": 16,
+    "max": 25.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ส้มเขียวหวาน": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ส้มเขียวหวาน (10ผล/กิโลกรัม)": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หนังหมู": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หนังไก่": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หมูบด": {
+    "default": 146.0,
+    "min": 117,
+    "max": 182,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หมูสับ": {
+    "default": 180.0,
+    "min": 144,
+    "max": 225,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หอมใหญ่": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หัวหอมแขก": {
+    "default": 60.0,
+    "min": 48,
+    "max": 75,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "หัวไชเท้า": {
+    "default": 19.0,
+    "min": 15,
+    "max": 24.0,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "อกไก่": {
+    "default": 120.0,
+    "min": 96,
+    "max": 150,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เกลือ": {
+    "default": 5.0,
+    "min": 4,
+    "max": 10.0,
+    "unit": "ห่อ",
+    "scaleType": "fixed"
+  },
+  "เกลือ ป่น": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ห่อ",
+    "scaleType": "fixed"
+  },
+  "เกลือป่น": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ห่อ",
+    "scaleType": "fixed"
+  },
+  "เครื่องต้มก๋วยเตี๋ยว": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ห่อ",
+    "scaleType": "fixed"
+  },
+  "เค้กกล้วยหอม": {
+    "default": 5.0,
+    "min": 4,
+    "max": 10.0,
+    "unit": "ชิ้น",
+    "scaleType": "discrete"
+  },
+  "เต้าหู้ขาวอ่อน หลอด": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "อัน",
+    "scaleType": "discrete"
+  },
+  "เต้าเจี้ยว": {
+    "default": 40.0,
+    "min": 32,
+    "max": 50,
+    "unit": "ขวด",
+    "scaleType": "fixed"
+  },
+  "เนื้อหมูสันนอก": {
+    "default": 180.0,
+    "min": 144,
+    "max": 225,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เนื้อไก่": {
+    "default": 110.0,
+    "min": 88,
+    "max": 138,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เนื้อไก่ (เนื้อล้วน)": {
+    "default": 120.0,
+    "min": 96,
+    "max": 150,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เผือกหอม": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เลือดหมูต้ม": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ก้อน",
+    "scaleType": "discrete"
+  },
+  "เลือดไก่": {
+    "default": 25.0,
+    "min": 20,
+    "max": 31,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เส้นใหญ่": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เห็ดนางฟ้า": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "เห็ดฟาง": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แก้วมังกร": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แก้วมังกรสุก": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แครอท": {
+    "default": 28.0,
+    "min": 22,
+    "max": 35,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แตงกวา": {
+    "default": 42.0,
+    "min": 34,
+    "max": 52,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แตงโม": {
+    "default": 42.0,
+    "min": 34,
+    "max": 52,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แป้งบัวลอยสำเร็จรูป": {
+    "default": 45.0,
+    "min": 36,
+    "max": 56,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "แป้งมัน": {
+    "default": 25.0,
+    "min": 20,
+    "max": 31,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "แป้งมันสำปะหลัง": {
+    "default": 24.0,
+    "min": 19,
+    "max": 30,
+    "unit": "ถุง",
+    "scaleType": "fixed"
+  },
+  "โครงไก่ต้มซุป": {
+    "default": 30.0,
+    "min": 24,
+    "max": 38,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ใบกะเพรา": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ใบมะกรูด": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ใบแมงลัก": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "ขีด",
+    "scaleType": "weight"
+  },
+  "ใบโหระพา": {
+    "default": 10.0,
+    "min": 8,
+    "max": 15.0,
+    "unit": "กำ",
+    "scaleType": "discrete"
+  },
+  "ไก่สับ": {
+    "default": 180.0,
+    "min": 144,
+    "max": 225,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ไก่สับชิ้น": {
+    "default": 80.0,
+    "min": 64,
+    "max": 100,
+    "unit": "กิโลกรัม",
+    "scaleType": "weight"
+  },
+  "ไข่": {
+    "default": 4.0,
+    "min": 3,
+    "max": 9.0,
+    "unit": "ฟอง",
+    "scaleType": "discrete"
+  },
+  "ไข่ไก่": {
+    "default": 4.0,
+    "min": 3,
+    "max": 9.0,
+    "unit": "ฟอง",
+    "scaleType": "discrete"
+  },
+  "ไข่ไก่ (เบอร์ 2)": {
+    "default": 4.0,
+    "min": 3,
+    "max": 9.0,
+    "unit": "ฟอง",
+    "scaleType": "discrete"
+  },
+  "ไข่ไก่ ขนาดกลาง (เบอร์ 2)": {
+    "default": 4.0,
+    "min": 3,
+    "max": 9.0,
+    "unit": "ฟอง",
+    "scaleType": "discrete"
+  },
+  "ไข่ไก่ เบอร์ 2": {
+    "default": 120.0,
+    "min": 96,
+    "max": 150,
+    "unit": "แผง",
+    "scaleType": "discrete"
+  }
+};
