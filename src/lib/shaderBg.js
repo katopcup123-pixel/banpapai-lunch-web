@@ -1,4 +1,5 @@
-// Live macOS-style ambient wallpaper powered by `shaders/js` (WebGPU) with instant CSS fallback
+// Live macOS Sequoia / Sonoma luminous aurora wallpaper powered by `shaders/js` (WebGPU)
+// Falls back seamlessly to the animated CSS mesh aurora when WebGPU is unavailable.
 export async function mountMacWallpaper(canvasEl) {
   if (!canvasEl || typeof navigator === 'undefined' || !navigator.gpu) return null;
   try {
@@ -10,30 +11,41 @@ export async function mountMacWallpaper(canvasEl) {
         {
           type: 'MeshGradient',
           props: {
-            colorA: '#dbeafe',
-            colorB: '#fde68a',
+            colorA: '#1d4ed8',
+            colorB: '#c084fc',
             colorSpace: 'oklab',
-            speed: 0.16,
+            speed: 0.22,
           },
           children: [],
         },
         {
           type: 'Aurora',
           props: {
-            colorA: '#93c5fd',
-            colorB: '#c4b5fd',
-            speed: 0.12,
-            opacity: 0.42,
+            colorA: '#38bdf8',
+            colorB: '#fb7185',
+            speed: 0.16,
+            opacity: 0.58,
             blendMode: 'screen',
+          },
+          children: [],
+        },
+        {
+          type: 'Aurora',
+          props: {
+            colorA: '#fbbf24',
+            colorB: '#6366f1',
+            speed: 0.11,
+            opacity: 0.34,
+            blendMode: 'overlay',
           },
           children: [],
         },
         {
           type: 'SimplexNoise',
           props: {
-            scale: 2.2,
+            scale: 2.6,
             speed: 0.08,
-            opacity: 0.05,
+            opacity: 0.04,
             blendMode: 'softLight',
           },
           children: [],

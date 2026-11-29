@@ -52,6 +52,22 @@ const state = {
 
 let templateCache = null;
 let wallpaperMounted = false;
+let hasMountedWindow = false;
+let lastRenderedView = null;
+let clockInterval = null;
+
+function formatClockNow() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} น.`;
+}
+
+function startMenuClock() {
+  if (clockInterval) return;
+  clockInterval = setInterval(() => {
+    const el = document.getElementById('mac-clock');
+    if (el) el.textContent = formatClockNow();
+  }, 30000);
+}
 
 function ensureWallpaperCanvas() {
   let canvas = document.getElementById('macos-wallpaper');
@@ -413,6 +429,7 @@ function renderWorkspaceContent() {
               <article class="menu-card ${selected ? 'selected' : ''}" data-menu-id="${esc(m.id)}">
                 <div class="menu-photo-wrap">
                   <img class="menu-photo" src="${esc(m.photo)}" alt="${esc(headline)}" loading="lazy" onerror="this.style.display='none'" />
+                  ${selected ? `<span class="menu-selected-pill">${ICONS.check(12)} เลือกแล้ว</span>` : ''}
                 </div>
                 <div class="menu-body">
                   <div class="menu-headline">${esc(headline)}</div>
@@ -670,15 +687,27 @@ function renderSettingsContent() {
 
 function render() {
   ensureWallpaperCanvas();
+  startMenuClock();
   const root = document.getElementById('app');
   if (!state.role) {
+    hasMountedWindow = false;
+    lastRenderedView = null;
     root.innerHTML = renderPinGate();
     bindPinEvents();
     return;
   }
 
+  // Preserve inner scroll positions so clicking menus or +/- never jumps to top
+  const prevMainScroll = document.querySelector('.mac-main-scroll')?.scrollTop ?? 0;
+  const prevItemsScroll = document.querySelector('.items-scroll')?.scrollTop ?? 0;
+  const prevPageScroll = document.querySelector('.page-pad')?.scrollTop ?? 0;
+
   const isDirector = state.role === 'director';
   const currentView = isDirector ? 'history' : state.view;
+  const windowAnim = !hasMountedWindow ? 'anim-window-open' : '';
+  const viewAnim = lastRenderedView && lastRenderedView !== currentView ? 'anim-view-enter' : '';
+  hasMountedWindow = true;
+  lastRenderedView = currentView;
 
   root.innerHTML = `
     <div class="desktop-shell">
@@ -691,19 +720,20 @@ function render() {
           ${!isDirector ? `<button class="menubar-item ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">ตั้งค่า</button>` : ''}
         </div>
         <div class="menubar-right">
-          <span class="num">${TODAY_DAY} ${TODAY_MONTH} ${TODAY_YEAR_BE}</span>
-          <span>${isDirector ? esc(state.config?.director_name) : esc(state.config?.creator_name)}</span>
+          ${state.config?.gas_url ? `<span class="menubar-pill" title="เชื่อมต่อ Google Drive แล้ว"><span class="status-dot"></span>Drive</span>` : ''}
+          <span class="menubar-pill">${isDirector ? esc(state.config?.director_name) : esc(state.config?.creator_name)}</span>
+          <span class="num">${TODAY_DAY} ${TODAY_MONTH} ${TODAY_YEAR_BE} · <span id="mac-clock">${formatClockNow()}</span></span>
           <button id="btn-logout" class="menubar-item">ออกจากระบบ</button>
         </div>
       </header>
 
       <div class="mac-window-wrap">
-        <div class="mac-window">
+        <div class="mac-window ${windowAnim}">
           <aside class="mac-sidebar">
             <div class="traffic-lights" aria-hidden="true">
-              <span class="tl red"></span>
-              <span class="tl yellow"></span>
-              <span class="tl green"></span>
+              <span class="tl red">×</span>
+              <span class="tl yellow">−</span>
+              <span class="tl green">+</span>
             </div>
 
             <div>
@@ -736,7 +766,7 @@ function render() {
             ${renderSidebarCalendar()}
           </aside>
 
-          <main class="mac-content">
+          <main class="mac-content ${viewAnim}">
             ${
               currentView === 'workspace'
                 ? renderWorkspaceContent()
@@ -753,23 +783,33 @@ function render() {
       <nav class="mac-dock" aria-label="Dock">
         ${
           !isDirector
-            ? `<button class="dock-item ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace" title="จัดทำเอกสาร">${ICONS.fileText(20)}</button>`
+            ? `<button class="dock-item dock-blue ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace" data-label="จัดทำเอกสาร">${ICONS.fileText(21)}</button>`
             : ''
         }
-        <button class="dock-item ${currentView === 'history' ? 'active' : ''}" data-nav="history" title="คลังหลักฐาน">
-          ${ICONS.folder(20)}
+        <button class="dock-item dock-sky ${currentView === 'history' ? 'active' : ''}" data-nav="history" data-label="คลังหลักฐาน (${state.documents.length} วัน)">
+          ${ICONS.folder(21)}
           <span class="dock-badge">${state.documents.length}</span>
         </button>
         <div class="dock-divider"></div>
-        <button class="dock-item" id="dock-merged-word" title="โหลด Word รวมงวดที่ ${state.period} (ไฟล์เดียว)">${ICONS.download(20)}</button>
+        <button class="dock-item dock-emerald" id="dock-merged-word" data-label="โหลด Word รวมงวดที่ ${state.period}">${ICONS.download(21)}</button>
         ${
           !isDirector
-            ? `<button class="dock-item ${currentView === 'library' ? 'active' : ''}" data-nav="library" title="ราคากลางตลาดไทย">${ICONS.tag(20)}</button>
-               <button class="dock-item ${currentView === 'settings' ? 'active' : ''}" data-nav="settings" title="ตั้งค่า">${ICONS.settings(20)}</button>`
+            ? `<button class="dock-item dock-amber ${currentView === 'library' ? 'active' : ''}" data-nav="library" data-label="ราคากลางตลาดไทย">${ICONS.tag(21)}</button>
+               <button class="dock-item dock-slate ${currentView === 'settings' ? 'active' : ''}" data-nav="settings" data-label="ตั้งค่า & Drive">${ICONS.settings(21)}</button>`
             : ''
         }
       </nav>
     </div>`;
+
+  // Restore scroll positions smoothly when staying on the same view
+  if (!viewAnim) {
+    const mainScroll = document.querySelector('.mac-main-scroll');
+    const itemsScroll = document.querySelector('.items-scroll');
+    const pageScroll = document.querySelector('.page-pad');
+    if (mainScroll) mainScroll.scrollTop = prevMainScroll;
+    if (itemsScroll) itemsScroll.scrollTop = prevItemsScroll;
+    if (pageScroll) pageScroll.scrollTop = prevPageScroll;
+  }
 
   bindAppEvents();
 }
