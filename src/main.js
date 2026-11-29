@@ -15,6 +15,7 @@ import {
 import { scaleAndBalanceMenu, rebalanceCurrentItems } from './lib/autoBalance.js';
 import { generateDocxBytes, buildPeriodZipBytes, buildMergedPeriodDocxBytes } from './lib/docxEngine.js';
 import { uploadToDrive } from './lib/driveBridge.js';
+import { mountMacWallpaper } from './lib/shaderBg.js';
 import { ICONS } from './lib/icons.js';
 import { getScaleType } from './data/marketPrices.js';
 
@@ -50,6 +51,21 @@ const state = {
 };
 
 let templateCache = null;
+let wallpaperMounted = false;
+
+function ensureWallpaperCanvas() {
+  let canvas = document.getElementById('macos-wallpaper');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'macos-wallpaper';
+    canvas.className = 'wallpaper-canvas';
+    document.body.prepend(canvas);
+  }
+  if (!wallpaperMounted) {
+    wallpaperMounted = true;
+    mountMacWallpaper(canvas);
+  }
+}
 
 async function loadTemplateBytes() {
   if (templateCache) return templateCache;
@@ -217,13 +233,8 @@ async function handleSaveToArchive() {
       if (upDocx.ok) driveDocxUrl = upDocx.fileUrl;
     }
 
-    await store.saveDocument({
-      ...existing,
-      ...payload,
-      drive_docx_url: driveDocxUrl,
-    });
+    await store.saveDocument({ ...existing, ...payload, drive_docx_url: driveDocxUrl });
     state.documents = await store.getDocuments();
-
     const periodCount = state.documents.filter((d) => Number(d.period || 1) === Number(payload.period)).length;
     toast(`บันทึก บค.${payload.doc_code} เข้าคลังแล้ว (งวดที่ ${payload.period}: ${periodCount}/${PERIOD_TARGET_DAYS} วัน)`);
   } catch (err) {
@@ -291,24 +302,21 @@ function renderPinGate() {
   return `
     <div class="pin-overlay">
       <div class="pin-card">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
-          <div class="brand-mark">${ICONS.bamboo(18)}</div>
-          <div>
-            <div class="brand-name">${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</div>
-            <div class="brand-sub">ระบบเอกสารอาหารกลางวัน (บค.)</div>
-          </div>
+        <div style="width:52px;height:52px;border-radius:14px;background:var(--mac-blue);color:#fff;display:grid;place-items:center;margin:0 auto 12px;">
+          ${ICONS.bamboo(24)}
         </div>
-        <label for="pin-input" style="font-size:13px;color:var(--text-secondary);">กรอกรหัสผ่าน 4–6 หลักเพื่อเข้าใช้งาน</label>
+        <h2 style="margin:0 0 4px;font-size:18px;font-weight:600;">${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</h2>
+        <p style="margin:0;color:var(--mac-muted);font-size:12.5px;">ระบบจัดทำและจัดเก็บเอกสารอาหารกลางวัน</p>
         <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autofocus />
         <button id="pin-submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบ</button>
-        <p style="margin:16px 0 0;font-size:12px;color:var(--text-muted);">
-          รหัสเริ่มต้น: ครูผู้จัดทำ <span class="mono">1234</span> · ผู้อำนวยการ <span class="mono">0000</span>
+        <p style="margin:12px 0 0;font-size:11.5px;color:var(--mac-muted);">
+          ครูผู้จัดทำ <span class="mono">1234</span> · ผู้อำนวยการ <span class="mono">0000</span>
         </p>
       </div>
     </div>`;
 }
 
-function renderMiniCalendar() {
+function renderSidebarCalendar() {
   const monthIndex = THAI_MONTHS.indexOf(state.month);
   const gregorianYear = state.year - 543;
   const firstDow = new Date(gregorianYear, monthIndex, 1).getDay();
@@ -316,7 +324,7 @@ function renderMiniCalendar() {
   const dows = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
 
   const cells = [];
-  for (let i = 0; i < firstDow; i++) cells.push(`<div class="mini-day empty"></div>`);
+  for (let i = 0; i < firstDow; i++) cells.push(`<div class="mac-day empty"></div>`);
   for (let d = 1; d <= daysInMonth; d++) {
     const dow = (firstDow + d - 1) % 7;
     const isWeekend = dow === 0 || dow === 6;
@@ -324,30 +332,30 @@ function renderMiniCalendar() {
     const doc = findDocByDate(d, state.month, state.year);
     const isSelected = d === state.day;
     cells.push(`
-      <button class="mini-day ${isWeekend ? 'weekend' : ''} ${isToday ? 'today' : ''} ${doc ? 'saved' : ''} ${isSelected ? 'selected' : ''}" data-cal-day="${d}" title="${doc ? `บค.${esc(doc.doc_code)}` : `${d} ${state.month} ${state.year}`}">
+      <button class="mac-day ${isWeekend ? 'weekend' : ''} ${isToday ? 'today' : ''} ${doc ? 'saved' : ''} ${isSelected ? 'selected' : ''}" data-cal-day="${d}" title="${doc ? `บค.${esc(doc.doc_code)}` : `${d} ${state.month}`}">
         <span>${d}</span>
-        ${doc ? `<span class="mini-dot"></span>` : ''}
+        ${doc ? `<span class="mac-dot"></span>` : ''}
       </button>`);
   }
 
   return `
-    <div class="mini-cal">
-      <div class="mini-cal-head">
-        <div class="mini-cal-title">${esc(state.month)} ${state.year}</div>
-        <div class="mini-cal-nav">
-          <button id="cal-today" class="btn btn-ghost" style="height:28px;font-size:12px;">วันนี้</button>
-          <button id="cal-prev" class="icon-btn" title="เดือนก่อน">${ICONS.chevronLeft(16)}</button>
-          <button id="cal-next" class="icon-btn" title="เดือนถัดไป">${ICONS.chevronRight(16)}</button>
+    <div class="mac-cal">
+      <div class="mac-cal-head">
+        <span class="mac-cal-title">${esc(state.month)} ${state.year}</span>
+        <div style="display:flex;gap:2px;align-items:center;">
+          <button id="cal-today" class="btn btn-ghost" style="height:22px;padding:0 6px;font-size:11px;">วันนี้</button>
+          <button id="cal-prev" class="btn btn-ghost" style="height:22px;width:22px;padding:0;">${ICONS.chevronLeft(14)}</button>
+          <button id="cal-next" class="btn btn-ghost" style="height:22px;width:22px;padding:0;">${ICONS.chevronRight(14)}</button>
         </div>
       </div>
-      <div class="mini-cal-grid">
-        ${dows.map((d) => `<div class="mini-dow">${d}</div>`).join('')}
+      <div class="mac-cal-grid">
+        ${dows.map((d) => `<div class="mac-dow">${d}</div>`).join('')}
         ${cells.join('')}
       </div>
     </div>`;
 }
 
-function renderWorkspace() {
+function renderWorkspaceContent() {
   const categories = ['ทั้งหมด', 'ข้าว/ผัด', 'ก๋วยเตี๋ยว/เส้น', 'แกง/ต้ม', 'ยำ/ส้มตำ/อีสาน'];
   const q = state.search.trim().toLowerCase();
   const filtered = state.menus.filter((m) => {
@@ -361,27 +369,39 @@ function renderWorkspace() {
   const diff = round2(target - total);
   const avg = state.students > 0 ? round2(total / state.students) : 0;
   const existingDoc = findDocByDate(state.day, state.month, state.year);
+  const periodDocs = state.documents.filter((d) => Number(d.period || 1) === Number(state.period));
 
   return `
-    <div class="work-grid">
-      <section class="panel">
-        <div class="panel-head">
-          <div>
-            <h2 class="panel-title">รายการอาหารสำหรับวันที่ ${state.day} ${esc(state.month)} ${state.year}</h2>
-            <p class="panel-sub">เลือกเมนูเพื่อปรับปริมาณวัตถุดิบให้พอดีงบ ${formatMoney(target, false)} บาท (${state.students} คน)</p>
-          </div>
-          <span class="doc-stamp">${filtered.length} เมนู</span>
-        </div>
+    <div class="mac-toolbar">
+      <div class="toolbar-title">เอกสารวันที่ ${state.day} ${esc(state.month)} ${state.year}</div>
+      <div class="mac-segmented">
+        ${categories.map((c) => `<button class="seg-btn ${state.category === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+      <div class="mac-search">
+        ${ICONS.search(14)}
+        <input id="search-input" placeholder="ค้นหาเมนูหรือวัตถุดิบ" value="${esc(state.search)}" />
+      </div>
+    </div>
 
-        <div class="filter-row">
-          <div class="search-field">
-            ${ICONS.search(16)}
-            <input id="search-input" placeholder="ค้นหาเมนูหรือวัตถุดิบ" value="${esc(state.search)}" />
+    <div class="mac-split">
+      <div class="mac-main-scroll">
+        <div class="mac-stats">
+          <div class="mac-stat">
+            <div class="mac-stat-lbl">นักเรียน</div>
+            <div class="mac-stat-val">${state.students} คน</div>
           </div>
-        </div>
-
-        <div class="cat-bar">
-          ${categories.map((c) => `<button class="cat-btn ${state.category === c ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+          <div class="mac-stat">
+            <div class="mac-stat-lbl">งบต่อวัน</div>
+            <div class="mac-stat-val blue">฿${formatMoney(target, false)}</div>
+          </div>
+          <div class="mac-stat">
+            <div class="mac-stat-lbl">งวดที่ ${state.period}</div>
+            <div class="mac-stat-val">${periodDocs.length}/${PERIOD_TARGET_DAYS} วัน</div>
+          </div>
+          <div class="mac-stat">
+            <div class="mac-stat-lbl">เลข บค.</div>
+            <div class="mac-stat-val mono" style="font-size:16px;">${esc(state.docCode)}</div>
+          </div>
         </div>
 
         <div class="menu-grid">
@@ -402,109 +422,99 @@ function renderWorkspace() {
                       : ''
                   }
                   <div class="menu-foot">
-                    <span>${m.items.length} รายการ · <span class="num">${formatMoney(target, false)}</span> บาท</span>
-                    <span class="menu-select-label">${selected ? 'เลือกอยู่' : 'เลือกเมนู'}</span>
+                    <span>${m.items.length} รายการ · <span class="num">${formatMoney(target, false)}</span> บ.</span>
+                    <span style="color:var(--mac-blue);font-weight:500;">${selected ? 'เลือกอยู่' : 'เลือกเมนู'}</span>
                   </div>
                 </div>
               </article>`;
             })
             .join('')}
         </div>
-      </section>
-
-      <div class="right-col">
-        ${renderMiniCalendar()}
-
-        <aside class="panel ledger-panel">
-          <div class="panel-head" style="margin-bottom:0;">
-            <div>
-              <h3 class="panel-title">ใบงานวันที่ ${state.day} ${esc(state.month)} ${state.year}</h3>
-              <p class="panel-sub">${existingDoc ? 'มีหลักฐานบันทึกในคลังแล้ว' : 'เอกสารใหม่ รันเลข บค. อัตโนมัติ'}</p>
-            </div>
-            <span class="doc-stamp ${existingDoc ? 'saved' : ''}">บค.${esc(state.docCode)}</span>
-          </div>
-
-          <div class="student-bar">
-            <span style="font-size:13px;font-weight:500;white-space:nowrap;">นักเรียน <span class="num">${state.students}</span> คน</span>
-            <input id="student-range" type="range" min="50" max="75" value="${state.students}" />
-            <span class="num" style="font-size:13px;font-weight:500;color:var(--accent);white-space:nowrap;">${formatMoney(target, false)} บ.</span>
-          </div>
-
-          <div class="meta-grid">
-            <div class="field"><label>เลข บค.</label><input id="f-doc-code" class="mono" value="${esc(state.docCode)}" /></div>
-            <div class="field"><label>งวดที่</label><input id="f-period" class="num" type="number" min="1" value="${state.period}" /></div>
-            <div class="field"><label>บาท/คน</label><input id="f-rate" class="num" type="number" step="1" value="${state.budgetPerStudent}" /></div>
-          </div>
-
-          <div class="section-bar">
-            <span>วัตถุดิบ (${state.items.length} รายการ)</span>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-ghost" id="btn-auto-balance">${ICONS.scale(14)} ปรับพอดีงบ</button>
-              <button class="btn-link" id="btn-clear-items" style="color:var(--negative);">ล้าง</button>
-            </div>
-          </div>
-
-          ${
-            state.relaxedWarning
-              ? `<div style="font-size:12px;color:var(--text-secondary);background:var(--raised);padding:8px 12px;border-radius:var(--r-md);">ปรับราคาเครื่องปรุงเกินช่วงราคากลางเล็กน้อยเพื่อให้ยอดลงตัว 0.00 บาท</div>`
-              : ''
-          }
-
-          <div class="items-scroll">
-            ${
-              state.items.length
-                ? state.items
-                    .map((it, idx) => {
-                      const amt = round2(parseNum(it.qty) * parseNum(it.price));
-                      return `
-                      <div class="item-row">
-                        <div style="min-width:0;">
-                          <div class="item-name">${esc(it.name)}</div>
-                          <div class="item-sub">
-                            <span>ราคา</span>
-                            <input class="price-input" data-price-idx="${idx}" type="number" step="1" value="${it.price}" />
-                            <span class="num">= ${formatMoney(amt, false)} บ.</span>
-                          </div>
-                        </div>
-                        <div class="qty-ctrl">
-                          <button class="qty-btn" data-qty-dec="${idx}" aria-label="ลดจำนวน">−</button>
-                          <span class="qty-val">${esc(trimNumber(it.qty))} ${esc(it.unit)}</span>
-                          <button class="qty-btn" data-qty-inc="${idx}" aria-label="เพิ่มจำนวน">+</button>
-                        </div>
-                      </div>`;
-                    })
-                    .join('')
-                : `<div style="text-align:center;color:var(--text-muted);padding:24px 12px;font-size:13px;">เลือกเมนูอาหารจากฝั่งซ้าย</div>`
-            }
-          </div>
-
-          <div class="ledger-summary">
-            <div class="sum-row"><span>งบต่อวัน (${state.students} × ${state.budgetPerStudent})</span><span class="num">${formatMoney(target)} บาท</span></div>
-            <div class="sum-row"><span>เฉลี่ยต่อคน</span><span class="num">${formatMoney(avg)} บาท</span></div>
-            <div class="sum-row">
-              <span>ส่วนต่างงบ</span>
-              <span class="status-text ${diff === 0 ? 'ok' : 'err'}">
-                ${diff === 0 ? 'พอดีงบ 0.00 บาท' : diff > 0 ? `เหลืองบ ${formatMoney(diff)} บาท` : `เกินงบ ${formatMoney(Math.abs(diff))} บาท`}
-              </span>
-            </div>
-            <div class="sum-total"><span>ยอดรวมทั้งสิ้น</span><span class="num">${formatMoney(total)} บาท</span></div>
-            <div style="font-size:12px;color:var(--text-muted);text-align:right;">(${thaiBahtText(total)})</div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <button id="btn-save-archive" class="btn btn-primary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
-              ${ICONS.save(16)} ${state.busy ? 'กำลังบันทึก' : 'บันทึกเข้าคลังเอกสาร'}
-            </button>
-            <button id="btn-dl-docx" class="btn btn-secondary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
-              ${ICONS.download(16)} ดาวน์โหลด Word วันนี้ (.docx)
-            </button>
-          </div>
-        </aside>
       </div>
+
+      <aside class="mac-inspector">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;">รายละเอียดใบงาน</div>
+            <div style="font-size:11.5px;color:var(--mac-muted);">${existingDoc ? 'บันทึกในคลังแล้ว' : 'เอกสารใหม่'}</div>
+          </div>
+          <span class="doc-stamp ${existingDoc ? 'saved' : ''}">บค.${esc(state.docCode)}</span>
+        </div>
+
+        <div class="student-bar">
+          <span style="font-size:12.5px;font-weight:600;white-space:nowrap;">${state.students} คน</span>
+          <input id="student-range" type="range" min="50" max="75" value="${state.students}" />
+          <span class="num" style="font-size:12.5px;font-weight:600;color:var(--mac-blue);white-space:nowrap;">฿${formatMoney(target, false)}</span>
+        </div>
+
+        <div class="meta-grid">
+          <div class="field"><label>เลข บค.</label><input id="f-doc-code" class="mono" value="${esc(state.docCode)}" /></div>
+          <div class="field"><label>งวดที่</label><input id="f-period" class="num" type="number" min="1" value="${state.period}" /></div>
+          <div class="field"><label>บาท/คน</label><input id="f-rate" class="num" type="number" step="1" value="${state.budgetPerStudent}" /></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mac-sec);">
+          <span>วัตถุดิบ (${state.items.length} รายการ)</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-ghost" id="btn-auto-balance">${ICONS.scale(13)} ปรับ 0.00</button>
+            <button class="btn btn-ghost" id="btn-clear-items" style="color:var(--mac-red);">ล้าง</button>
+          </div>
+        </div>
+
+        <div class="items-scroll">
+          ${
+            state.items.length
+              ? state.items
+                  .map((it, idx) => {
+                    const amt = round2(parseNum(it.qty) * parseNum(it.price));
+                    return `
+                    <div class="item-row">
+                      <div style="min-width:0;">
+                        <div class="item-name">${esc(it.name)}</div>
+                        <div class="item-sub">
+                          <span>ราคา</span>
+                          <input class="price-input" data-price-idx="${idx}" type="number" step="1" value="${it.price}" />
+                          <span class="num">= ${formatMoney(amt, false)}</span>
+                        </div>
+                      </div>
+                      <div class="qty-ctrl">
+                        <button class="qty-btn" data-qty-dec="${idx}">−</button>
+                        <span class="qty-val">${esc(trimNumber(it.qty))} ${esc(it.unit)}</span>
+                        <button class="qty-btn" data-qty-inc="${idx}">+</button>
+                      </div>
+                    </div>`;
+                  })
+                  .join('')
+              : `<div style="text-align:center;color:var(--mac-muted);padding:20px;font-size:12.5px;">เลือกเมนูอาหารจากฝั่งซ้าย</div>`
+          }
+        </div>
+
+        <div class="ledger-summary">
+          <div class="sum-row"><span>งบต่อวัน (${state.students} × ${state.budgetPerStudent})</span><span class="num">${formatMoney(target)} บ.</span></div>
+          <div class="sum-row"><span>เฉลี่ยต่อคน</span><span class="num">${formatMoney(avg)} บ.</span></div>
+          <div class="sum-row">
+            <span>ส่วนต่าง</span>
+            <span class="status-text ${diff === 0 ? 'ok' : 'err'}">
+              ${diff === 0 ? 'พอดีงบ 0.00 บ.' : diff > 0 ? `เหลืองบ ${formatMoney(diff)} บ.` : `เกินงบ ${formatMoney(Math.abs(diff))} บ.`}
+            </span>
+          </div>
+          <div class="sum-total"><span>ยอดรวม</span><span class="num">฿${formatMoney(total)}</span></div>
+          <div style="font-size:11px;color:var(--mac-muted);text-align:right;">(${thaiBahtText(total)})</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <button id="btn-save-archive" class="btn btn-primary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
+            ${ICONS.save(15)} ${state.busy ? 'กำลังบันทึก' : 'บันทึกเข้าคลังเอกสาร'}
+          </button>
+          <button id="btn-dl-docx" class="btn btn-secondary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
+            ${ICONS.download(15)} ดาวน์โหลด Word วันนี้ (.docx)
+          </button>
+        </div>
+      </aside>
     </div>`;
 }
 
-function renderHistoryView() {
+function renderHistoryContent() {
   const groups = new Map();
   for (const d of state.documents) {
     const p = Number(d.period || 1);
@@ -524,30 +534,26 @@ function renderHistoryView() {
   const isDirector = state.role === 'director';
 
   return `
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">คลังหลักฐานเอกสารรายงวด${isDirector ? ' — มุมมองผู้อำนวยการ' : ''}</h2>
-          <p class="panel-sub">เรียงตามเลข บค. จากน้อยไปมาก แบ่งงวดละ 10 วันทำการ</p>
-        </div>
-        <span class="doc-stamp">${store.mode === 'firestore' ? 'ซิงก์ออนไลน์' : 'จัดเก็บในเครื่อง'}</span>
-      </div>
-
+    <div class="mac-toolbar">
+      <div class="toolbar-title">คลังหลักฐานเอกสารรายงวด${isDirector ? ' (มุมมองผู้อำนวยการ)' : ''}</div>
+      <span class="doc-stamp">${state.documents.length} เอกสาร</span>
+    </div>
+    <div class="page-pad">
       ${
         periods.length === 0
-          ? `<p style="color:var(--text-muted);text-align:center;padding:32px;">ยังไม่มีเอกสารในคลัง</p>`
+          ? `<p style="color:var(--mac-muted);text-align:center;padding:32px;">ยังไม่มีเอกสารในคลัง</p>`
           : periods
               .map((p) => {
                 const recs = groups.get(p);
                 const sum = round2(recs.reduce((s, r) => s + parseNum(r.total), 0));
                 return `
                 <div class="period-block">
-                  <div class="panel-head" style="margin-bottom:12px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
                     <div>
-                      <span style="font-weight:600;">งวดที่ ${p}</span>
-                      <span style="color:var(--text-muted);margin-left:8px;">${recs.length} / ${PERIOD_TARGET_DAYS} วัน · รวม <span class="num" style="color:var(--text-primary);font-weight:500;">${formatMoney(sum)}</span> บาท</span>
+                      <span style="font-weight:600;font-size:14px;">งวดที่ ${p}</span>
+                      <span style="color:var(--mac-muted);margin-left:8px;font-size:12.5px;">${recs.length}/${PERIOD_TARGET_DAYS} วัน · รวม <span class="num" style="color:var(--mac-text);font-weight:600;">฿${formatMoney(sum)}</span></span>
                     </div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
                       <button class="btn btn-primary btn-sm" data-hist-period-merged="${p}">${ICONS.download(14)} โหลด Word รวมงวด ${p} (ไฟล์เดียว)</button>
                       <button class="btn btn-secondary btn-sm" data-hist-period-zip="${p}">${ICONS.archive(14)} แยกวัน (.zip)</button>
                     </div>
@@ -555,15 +561,7 @@ function renderHistoryView() {
                   <div style="overflow-x:auto;">
                     <table class="data-table">
                       <thead>
-                        <tr>
-                          <th>เลข บค.</th>
-                          <th>วันที่</th>
-                          <th>รายการอาหาร</th>
-                          <th class="num-col">นักเรียน</th>
-                          <th class="num-col">ยอดเงิน (บาท)</th>
-                          <th>สถานะตรวจ</th>
-                          <th>จัดการ</th>
-                        </tr>
+                        <tr><th>เลข บค.</th><th>วันที่</th><th>รายการอาหาร</th><th class="num-col">นักเรียน</th><th class="num-col">ยอดเงิน</th><th>สถานะ</th><th>จัดการ</th></tr>
                       </thead>
                       <tbody>
                         ${recs
@@ -575,23 +573,23 @@ function renderHistoryView() {
                             <td style="white-space:nowrap;">${r.day} ${esc(r.month)} ${r.year}</td>
                             <td>
                               <div style="font-weight:500;">${esc(headline)}</div>
-                              ${subLines.length ? `<div style="font-size:12px;color:var(--text-muted);">${subLines.map(esc).join(' · ')}</div>` : ''}
+                              ${subLines.length ? `<div style="font-size:11.5px;color:var(--mac-muted);">${subLines.map(esc).join(' · ')}</div>` : ''}
                             </td>
-                            <td class="num-col" style="white-space:nowrap;">${r.students}</td>
-                            <td class="num-col" style="white-space:nowrap;font-weight:500;">${formatMoney(r.total)}</td>
+                            <td class="num-col">${r.students}</td>
+                            <td class="num-col" style="font-weight:500;">${formatMoney(r.total)}</td>
                             <td style="white-space:nowrap;">
-                              <span class="status-text ${r.director_checked ? 'ok' : ''}" style="${r.director_checked ? '' : 'color:var(--text-muted);'}">
+                              <span class="status-text ${r.director_checked ? 'ok' : ''}" style="${r.director_checked ? '' : 'color:var(--mac-muted);'}">
                                 ${r.director_checked ? 'ผอ. ตรวจแล้ว' : 'รอตรวจ'}
                               </span>
                             </td>
                             <td>
-                              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                                ${r.drive_docx_url ? `<a class="btn btn-secondary btn-sm" href="${esc(r.drive_docx_url)}" target="_blank">${ICONS.externalLink(14)} Drive</a>` : ''}
-                                <button class="btn btn-secondary btn-sm" data-redownload-docx="${esc(r.id)}">${ICONS.download(14)} Word</button>
+                              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                                ${r.drive_docx_url ? `<a class="btn btn-secondary btn-sm" href="${esc(r.drive_docx_url)}" target="_blank">${ICONS.externalLink(13)} Drive</a>` : ''}
+                                <button class="btn btn-secondary btn-sm" data-redownload-docx="${esc(r.id)}">${ICONS.download(13)} Word</button>
                                 ${
                                   isDirector
-                                    ? `<button class="btn btn-primary btn-sm" data-toggle-check="${esc(r.id)}">${ICONS.check(14)} ${r.director_checked ? 'ยกเลิก' : 'ตรวจแล้ว'}</button>`
-                                    : `<button class="btn btn-ghost" data-delete-doc="${esc(r.id)}" title="ลบ" style="color:var(--negative);">${ICONS.trash(14)}</button>`
+                                    ? `<button class="btn btn-primary btn-sm" data-toggle-check="${esc(r.id)}">${ICONS.check(13)} ${r.director_checked ? 'ยกเลิก' : 'ตรวจแล้ว'}</button>`
+                                    : `<button class="btn btn-ghost" data-delete-doc="${esc(r.id)}" style="color:var(--mac-red);">${ICONS.trash(14)}</button>`
                                 }
                               </div>
                             </td>
@@ -605,21 +603,18 @@ function renderHistoryView() {
               })
               .join('')
       }
-    </section>`;
+    </div>`;
 }
 
-function renderLibraryView() {
+function renderLibraryContent() {
   const entries = Object.entries(state.marketPrices);
   return `
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">ราคากลางตลาดประเทศไทย</h2>
-          <p class="panel-sub">${entries.length} รายการวัตถุดิบ สำหรับคำนวณสัดส่วนเมื่อปรับจำนวนนักเรียน 50–75 คน</p>
-        </div>
-        <button id="btn-save-prices" class="btn btn-primary btn-sm">${ICONS.save(14)} บันทึกราคากลาง</button>
-      </div>
-      <div style="max-height:540px;overflow-y:auto;">
+    <div class="mac-toolbar">
+      <div class="toolbar-title">ราคากลางตลาดประเทศไทย (${entries.length} รายการ)</div>
+      <button id="btn-save-prices" class="btn btn-primary btn-sm">${ICONS.save(14)} บันทึกราคากลาง</button>
+    </div>
+    <div class="page-pad">
+      <div class="period-block" style="padding:0;overflow:hidden;">
         <table class="data-table">
           <thead><tr><th>วัตถุดิบ</th><th>หน่วย</th><th>ประเภท</th><th class="num-col">ต่ำสุด</th><th class="num-col">ราคากลาง</th><th class="num-col">สูงสุด</th></tr></thead>
           <tbody>
@@ -629,7 +624,7 @@ function renderLibraryView() {
               <tr>
                 <td>${esc(name)}</td>
                 <td>${esc(p.unit)}</td>
-                <td style="color:var(--text-muted);">${p.scaleType === 'weight' ? 'ชั่งน้ำหนัก' : p.scaleType === 'fixed' ? 'ขวด/ห่อ' : 'นับชิ้น'}</td>
+                <td style="color:var(--mac-muted);">${p.scaleType === 'weight' ? 'ชั่งน้ำหนัก' : p.scaleType === 'fixed' ? 'ขวด/ห่อ' : 'นับชิ้น'}</td>
                 <td class="num-col"><input class="price-input" data-mp-min="${esc(name)}" type="number" step="1" value="${Math.round(p.min)}" /></td>
                 <td class="num-col"><input class="price-input" data-mp-def="${esc(name)}" type="number" step="1" value="${Math.round(p.default)}" /></td>
                 <td class="num-col"><input class="price-input" data-mp-max="${esc(name)}" type="number" step="1" value="${Math.round(p.max)}" /></td>
@@ -639,42 +634,42 @@ function renderLibraryView() {
           </tbody>
         </table>
       </div>
-    </section>`;
+    </div>`;
 }
 
-function renderSettingsView() {
+function renderSettingsContent() {
   const c = state.config || {};
   return `
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <h2 class="panel-title">ตั้งค่าโรงเรียนและรายชื่อเจ้าหน้าที่</h2>
-          <p class="panel-sub">ข้อมูลนี้จะถูกเติมลงในแบบฟอร์ม Word ทุกฉบับโดยอัตโนมัติ</p>
+    <div class="mac-toolbar">
+      <div class="toolbar-title">ตั้งค่าโรงเรียน เจ้าหน้าที่ และ Google Drive</div>
+      <button id="btn-save-settings" class="btn btn-primary btn-sm">${ICONS.save(14)} บันทึกการตั้งค่า</button>
+    </div>
+    <div class="page-pad">
+      <div class="period-block">
+        <div class="form-grid">
+          <div class="field"><label>ชื่อโรงเรียน</label><input id="s-school" value="${esc(c.school_name)}" /></div>
+          <div class="field"><label>เขตพื้นที่การศึกษา</label><input id="s-area" value="${esc(c.area_name)}" /></div>
+          <div class="field"><label>ผู้จัดทำรายการ / ผู้จ่ายเงิน</label><input id="s-creator" value="${esc(c.creator_name)}" /></div>
+          <div class="field"><label>เจ้าหน้าที่พัสดุ</label><input id="s-officer" value="${esc(c.officer_name)}" /></div>
+          <div class="field"><label>หัวหน้าเจ้าหน้าที่</label><input id="s-head-officer" value="${esc(c.head_officer_name)}" /></div>
+          <div class="field"><label>เจ้าหน้าที่การเงิน</label><input id="s-finance" value="${esc(c.finance_officer_name)}" /></div>
+          <div class="field"><label>ผู้อำนวยการโรงเรียน</label><input id="s-director" value="${esc(c.director_name)}" /></div>
+          <div class="field"><label>ประธานกรรมการตรวจรับพัสดุ</label><input id="s-inspector" value="${esc(c.inspector_chairman)}" /></div>
+          <div class="field"><label>จำนวนนักเรียนเริ่มต้น (50–75)</label><input id="s-students" class="num" type="number" min="50" max="75" value="${c.default_students || 64}" /></div>
+          <div class="field"><label>ค่าหัวต่อคน (บาท)</label><input id="s-budget" class="num" type="number" step="1" value="${c.default_budget_per_student || 27}" /></div>
+          <div class="field"><label>เปลี่ยน PIN ครู</label><input id="s-pin-teacher" type="password" maxlength="6" placeholder="เว้นว่างถ้าไม่เปลี่ยน" /></div>
+          <div class="field"><label>เปลี่ยน PIN ผู้อำนวยการ</label><input id="s-pin-director" type="password" maxlength="6" placeholder="เว้นว่างถ้าไม่เปลี่ยน" /></div>
         </div>
-        <button id="btn-save-settings" class="btn btn-primary btn-sm">${ICONS.save(14)} บันทึกการตั้งค่า</button>
+        <div class="field" style="margin-top:14px;">
+          <label>Google Apps Script Web App URL (Google Drive)</label>
+          <input id="s-gas-url" class="mono" value="${esc(c.gas_url || '')}" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
       </div>
-      <div class="form-grid">
-        <div class="field"><label>ชื่อโรงเรียน</label><input id="s-school" value="${esc(c.school_name)}" /></div>
-        <div class="field"><label>เขตพื้นที่การศึกษา</label><input id="s-area" value="${esc(c.area_name)}" /></div>
-        <div class="field"><label>ผู้จัดทำรายการ / ผู้จ่ายเงิน</label><input id="s-creator" value="${esc(c.creator_name)}" /></div>
-        <div class="field"><label>เจ้าหน้าที่พัสดุ</label><input id="s-officer" value="${esc(c.officer_name)}" /></div>
-        <div class="field"><label>หัวหน้าเจ้าหน้าที่</label><input id="s-head-officer" value="${esc(c.head_officer_name)}" /></div>
-        <div class="field"><label>เจ้าหน้าที่การเงิน</label><input id="s-finance" value="${esc(c.finance_officer_name)}" /></div>
-        <div class="field"><label>ผู้อำนวยการโรงเรียน</label><input id="s-director" value="${esc(c.director_name)}" /></div>
-        <div class="field"><label>ประธานกรรมการตรวจรับพัสดุ</label><input id="s-inspector" value="${esc(c.inspector_chairman)}" /></div>
-        <div class="field"><label>จำนวนนักเรียนเริ่มต้น (50–75)</label><input id="s-students" class="num" type="number" min="50" max="75" value="${c.default_students || 64}" /></div>
-        <div class="field"><label>ค่าหัวต่อคน (บาท)</label><input id="s-budget" class="num" type="number" step="1" value="${c.default_budget_per_student || 27}" /></div>
-        <div class="field"><label>เปลี่ยน PIN ครู (เว้นว่างถ้าไม่เปลี่ยน)</label><input id="s-pin-teacher" type="password" maxlength="6" placeholder="4–6 หลัก" /></div>
-        <div class="field"><label>เปลี่ยน PIN ผู้อำนวยการ (เว้นว่างถ้าไม่เปลี่ยน)</label><input id="s-pin-director" type="password" maxlength="6" placeholder="4–6 หลัก" /></div>
-      </div>
-      <div class="field" style="margin-top:16px;">
-        <label>Google Apps Script Web App URL (เชื่อม Google Drive)</label>
-        <input id="s-gas-url" class="mono" value="${esc(c.gas_url || '')}" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-    </section>`;
+    </div>`;
 }
 
 function render() {
+  ensureWallpaperCanvas();
   const root = document.getElementById('app');
   if (!state.role) {
     root.innerHTML = renderPinGate();
@@ -684,82 +679,96 @@ function render() {
 
   const isDirector = state.role === 'director';
   const currentView = isDirector ? 'history' : state.view;
-  const target = round2(state.students * state.budgetPerStudent);
-  const periodDocs = state.documents.filter((d) => Number(d.period || 1) === Number(state.period));
 
   root.innerHTML = `
-    <div class="app-shell">
-      <header class="site-header">
-        <div class="topbar">
-          <div class="brand">
-            <div class="brand-mark">${ICONS.bamboo(18)}</div>
-            <div>
-              <div class="brand-name">${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</div>
-              <div class="brand-sub">เอกสารอาหารกลางวัน · ${TODAY_DAY} ${TODAY_MONTH} ${TODAY_YEAR_BE}</div>
-            </div>
-          </div>
-
-          <nav class="nav-links" aria-label="เมนูหลัก">
-            ${
-              !isDirector
-                ? `<button class="nav-link ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">${ICONS.fileText(16)} จัดทำเอกสาร</button>`
-                : ''
-            }
-            <button class="nav-link ${currentView === 'history' ? 'active' : ''}" data-nav="history">${ICONS.folder(16)} คลังหลักฐาน <span class="nav-count">${state.documents.length}</span></button>
-            ${
-              !isDirector
-                ? `<button class="nav-link ${currentView === 'library' ? 'active' : ''}" data-nav="library">${ICONS.tag(16)} ราคากลาง</button>
-                   <button class="nav-link ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">${ICONS.settings(16)} ตั้งค่า</button>`
-                : ''
-            }
-          </nav>
-
-          <div class="header-actions">
-            <button id="btn-top-merged" class="btn btn-primary btn-sm" ${state.busy ? 'disabled' : ''}>
-              ${ICONS.download(14)} รวมงวด ${state.period} (.docx)
-            </button>
-            <div class="user-meta">
-              <div class="user-name">${isDirector ? esc(state.config?.director_name) : esc(state.config?.creator_name)}</div>
-              <div class="user-role">${isDirector ? 'ผู้อำนวยการ' : 'ครูผู้จัดทำ'} · <button id="btn-logout" class="btn-link">ออก</button></div>
-            </div>
-          </div>
+    <div class="desktop-shell">
+      <header class="mac-menubar">
+        <div class="menubar-left">
+          <span class="menubar-brand">${ICONS.bamboo(14)} ${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</span>
+          ${!isDirector ? `<button class="menubar-item ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">จัดทำเอกสาร</button>` : ''}
+          <button class="menubar-item ${currentView === 'history' ? 'active' : ''}" data-nav="history">คลังหลักฐาน</button>
+          ${!isDirector ? `<button class="menubar-item ${currentView === 'library' ? 'active' : ''}" data-nav="library">ราคากลาง</button>` : ''}
+          ${!isDirector ? `<button class="menubar-item ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">ตั้งค่า</button>` : ''}
+        </div>
+        <div class="menubar-right">
+          <span class="num">${TODAY_DAY} ${TODAY_MONTH} ${TODAY_YEAR_BE}</span>
+          <span>${isDirector ? esc(state.config?.director_name) : esc(state.config?.creator_name)}</span>
+          <button id="btn-logout" class="menubar-item">ออกจากระบบ</button>
         </div>
       </header>
 
-      <main class="page">
-        <section class="stat-strip" aria-label="สรุปสถานะปัจจุบัน">
-          <div class="stat-card">
-            <span class="stat-label">จำนวนนักเรียน</span>
-            <span class="stat-value">${state.students} คน</span>
-            <span class="stat-note">ปรับได้ 50–75 คน</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">งบอาหารกลางวันต่อวัน</span>
-            <span class="stat-value accent">${formatMoney(target, false)} บาท</span>
-            <span class="stat-note">${state.budgetPerStudent} บาทต่อคน</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">งวดที่ ${state.period}</span>
-            <span class="stat-value">${periodDocs.length} / ${PERIOD_TARGET_DAYS} วัน</span>
-            <span class="stat-note">${periodDocs.length >= PERIOD_TARGET_DAYS ? 'ครบพร้อมรวมเล่ม' : `ขาดอีก ${PERIOD_TARGET_DAYS - periodDocs.length} วัน`}</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">เลขที่เอกสารปัจจุบัน</span>
-            <span class="stat-value mono">บค.${esc(state.docCode)}</span>
-            <span class="stat-note">ในคลังทั้งหมด ${state.documents.length} ฉบับ</span>
-          </div>
-        </section>
+      <div class="mac-window-wrap">
+        <div class="mac-window">
+          <aside class="mac-sidebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl red"></span>
+              <span class="tl yellow"></span>
+              <span class="tl green"></span>
+            </div>
 
+            <div>
+              <div class="sb-section">งานเอกสาร</div>
+              <div class="sb-list">
+                ${
+                  !isDirector
+                    ? `<button class="sb-item ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">${ICONS.fileText(15)} จัดทำเอกสาร</button>`
+                    : ''
+                }
+                <button class="sb-item ${currentView === 'history' ? 'active' : ''}" data-nav="history">
+                  ${ICONS.folder(15)} คลังหลักฐาน <span class="sb-count">${state.documents.length}</span>
+                </button>
+                <button class="sb-item" id="sb-merged-word">${ICONS.download(15)} รวมเล่ม Word งวด ${state.period}</button>
+              </div>
+            </div>
+
+            ${
+              !isDirector
+                ? `<div>
+                    <div class="sb-section">ข้อมูลระบบ</div>
+                    <div class="sb-list">
+                      <button class="sb-item ${currentView === 'library' ? 'active' : ''}" data-nav="library">${ICONS.tag(15)} ราคากลางตลาดไทย</button>
+                      <button class="sb-item ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">${ICONS.settings(15)} ตั้งค่า & Drive</button>
+                    </div>
+                  </div>`
+                : ''
+            }
+
+            ${renderSidebarCalendar()}
+          </aside>
+
+          <main class="mac-content">
+            ${
+              currentView === 'workspace'
+                ? renderWorkspaceContent()
+                : currentView === 'library'
+                  ? renderLibraryContent()
+                  : currentView === 'settings'
+                    ? renderSettingsContent()
+                    : renderHistoryContent()
+            }
+          </main>
+        </div>
+      </div>
+
+      <nav class="mac-dock" aria-label="Dock">
         ${
-          currentView === 'workspace'
-            ? renderWorkspace()
-            : currentView === 'library'
-              ? renderLibraryView()
-              : currentView === 'settings'
-                ? renderSettingsView()
-                : renderHistoryView()
+          !isDirector
+            ? `<button class="dock-item ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace" title="จัดทำเอกสาร">${ICONS.fileText(20)}</button>`
+            : ''
         }
-      </main>
+        <button class="dock-item ${currentView === 'history' ? 'active' : ''}" data-nav="history" title="คลังหลักฐาน">
+          ${ICONS.folder(20)}
+          <span class="dock-badge">${state.documents.length}</span>
+        </button>
+        <div class="dock-divider"></div>
+        <button class="dock-item" id="dock-merged-word" title="โหลด Word รวมงวดที่ ${state.period} (ไฟล์เดียว)">${ICONS.download(20)}</button>
+        ${
+          !isDirector
+            ? `<button class="dock-item ${currentView === 'library' ? 'active' : ''}" data-nav="library" title="ราคากลางตลาดไทย">${ICONS.tag(20)}</button>
+               <button class="dock-item ${currentView === 'settings' ? 'active' : ''}" data-nav="settings" title="ตั้งค่า">${ICONS.settings(20)}</button>`
+            : ''
+        }
+      </nav>
     </div>`;
 
   bindAppEvents();
@@ -794,7 +803,8 @@ function bindAppEvents() {
     })
   );
 
-  document.getElementById('btn-top-merged')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
+  document.getElementById('sb-merged-word')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
+  document.getElementById('dock-merged-word')?.addEventListener('click', () => handlePeriodAction(state.period, 'merged-docx'));
 
   document.getElementById('btn-logout')?.addEventListener('click', () => {
     state.role = null;

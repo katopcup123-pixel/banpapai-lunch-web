@@ -1,5 +1,5 @@
-// Subtle light-mode WebGPU shader backdrop using `shaders/js` with automatic CSS fallback
-export async function mountLightShader(canvasEl) {
+// Live macOS-style ambient wallpaper powered by `shaders/js` (WebGPU) with instant CSS fallback
+export async function mountMacWallpaper(canvasEl) {
   if (!canvasEl || typeof navigator === 'undefined' || !navigator.gpu) return null;
   try {
     const mod = await import('shaders/js');
@@ -10,19 +10,30 @@ export async function mountLightShader(canvasEl) {
         {
           type: 'MeshGradient',
           props: {
-            colorA: '#ffffff',
-            colorB: '#e0f2fe',
+            colorA: '#dbeafe',
+            colorB: '#fde68a',
             colorSpace: 'oklab',
-            speed: 0.25,
+            speed: 0.16,
+          },
+          children: [],
+        },
+        {
+          type: 'Aurora',
+          props: {
+            colorA: '#93c5fd',
+            colorB: '#c4b5fd',
+            speed: 0.12,
+            opacity: 0.42,
+            blendMode: 'screen',
           },
           children: [],
         },
         {
           type: 'SimplexNoise',
           props: {
-            scale: 2.5,
-            speed: 0.15,
-            opacity: 0.06,
+            scale: 2.2,
+            speed: 0.08,
+            opacity: 0.05,
             blendMode: 'softLight',
           },
           children: [],
