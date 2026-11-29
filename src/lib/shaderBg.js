@@ -1,6 +1,5 @@
-// Live macOS Sequoia / Sonoma luminous aurora wallpaper powered by `shaders/js` (WebGPU)
-// Falls back seamlessly to the animated CSS mesh aurora when WebGPU is unavailable.
-export async function mountMacWallpaper(canvasEl) {
+// Sunny voxel-sky ambient shader powered by `shaders/js` (WebGPU) with instant CSS sky fallback
+export async function mountVoxelSky(canvasEl) {
   if (!canvasEl || typeof navigator === 'undefined' || !navigator.gpu) return null;
   try {
     const mod = await import('shaders/js');
@@ -11,42 +10,21 @@ export async function mountMacWallpaper(canvasEl) {
         {
           type: 'MeshGradient',
           props: {
-            colorA: '#1d4ed8',
-            colorB: '#c084fc',
+            colorA: '#a7d8ff',
+            colorB: '#f5e6d3',
             colorSpace: 'oklab',
-            speed: 0.22,
+            speed: 0.14,
           },
           children: [],
         },
         {
           type: 'Aurora',
           props: {
-            colorA: '#38bdf8',
-            colorB: '#fb7185',
-            speed: 0.16,
-            opacity: 0.58,
+            colorA: '#ffffff',
+            colorB: '#bae6fd',
+            speed: 0.10,
+            opacity: 0.45,
             blendMode: 'screen',
-          },
-          children: [],
-        },
-        {
-          type: 'Aurora',
-          props: {
-            colorA: '#fbbf24',
-            colorB: '#6366f1',
-            speed: 0.11,
-            opacity: 0.34,
-            blendMode: 'overlay',
-          },
-          children: [],
-        },
-        {
-          type: 'SimplexNoise',
-          props: {
-            scale: 2.6,
-            speed: 0.08,
-            opacity: 0.04,
-            blendMode: 'softLight',
           },
           children: [],
         },
