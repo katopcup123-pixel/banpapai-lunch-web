@@ -960,13 +960,114 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-@media (max-width: 1060px) {
-  .voxel-hero-inner, .workspace-split { grid-template-columns: 1fr; }
-  .basket-panel { position: static; }
+/* Brand stack, Academic Year bar, 2x2 Meta Grid & Cross-Platform Responsive Rules */
+.brand-stack { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-main { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.brand-sub { font-size: 11.5px; font-weight: 500; color: var(--ink-muted); font-family: 'Anuphan', sans-serif; }
+
+.meta-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+.academic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
 }
 
+.add-year-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.year-input {
+  width: 108px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  font-size: 13px;
+  outline: none;
+}
+.year-input:focus { border-color: var(--grass); box-shadow: 0 0 0 3px var(--grass-soft); }
+
+.year-select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+.year-select:focus { border-color: var(--grass); box-shadow: 0 0 0 3px var(--grass-soft); }
+
+.table-scroll, .cal-days-row, .items-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Fix iOS Safari fixed-background zoom/jitter on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  html, body { background-attachment: scroll; }
+}
+
+/* iPad / Tablet (<= 1060px) */
+@media (max-width: 1060px) {
+  .voxel-shell { margin: 16px auto 28px; padding: 0 14px; }
+  .voxel-nav { padding: 14px 18px; }
+  .voxel-hero { padding: 22px 22px 44px; }
+  .voxel-hero-inner, .workspace-split { grid-template-columns: 1fr; }
+  .voxel-hero-fade {
+    background: linear-gradient(180deg, rgba(249, 250, 251, 0.90) 0%, rgba(249, 250, 251, 0.65) 55%, rgba(249, 250, 251, 0.25) 100%);
+  }
+  .voxel-stage { min-height: 190px; padding-top: 50px; }
+  .basket-panel { position: static; }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile Phone (<= 680px) */
 @media (max-width: 680px) {
+  html, body { background-attachment: scroll; }
+  .voxel-shell {
+    margin: 8px auto 20px;
+    padding: 0 max(8px, env(safe-area-inset-left)) env(safe-area-inset-bottom) max(8px, env(safe-area-inset-right));
+  }
+  .voxel-canvas { border-radius: 20px; }
+  .voxel-nav { padding: 12px 14px; gap: 10px; }
+  .brand-main { font-size: 14px; }
+  .voxel-nav-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .vnav-btn { white-space: nowrap; flex-shrink: 0; min-height: 36px; padding: 6px 12px; }
+  .voxel-nav-right { width: 100%; justify-content: space-between; }
+  .voxel-hero { padding: 18px 16px 38px; min-height: auto; }
+  .voxel-title { font-size: 24px; }
+  .voxel-desc { font-size: 13px; }
+  .voxel-stage { min-height: 175px; padding-top: 56px; }
+  .chef-speech { font-size: 11.5px; padding: 6px 10px; }
+  .voxel-chef-svg { width: 58px; height: 76px; }
+  .voxel-basket-svg { width: 60px; height: 50px; }
+  .voxel-chest-svg { width: 54px; height: 50px; }
+  .voxel-body { padding: 14px 14px 22px; }
+  .workspace-bar, .academic-bar { flex-direction: column; align-items: stretch; }
+  .voxel-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .vtab-btn { white-space: nowrap; flex-shrink: 0; }
+  .voxel-search { width: 100%; }
   .menu-grid { grid-template-columns: 1fr; }
-  .voxel-shell { padding: 0 8px; margin-top: 10px; }
-  .voxel-title { font-size: 25px; }
+  .add-year-form { width: 100%; }
+  .year-input { flex: 1; min-width: 0; }
+  .data-table { min-width: 680px; }
+  /* Prevent iOS Safari auto-zoom on form fields */
+  input, select, textarea { font-size: 16px !important; }
+  .qty-btn { width: 32px; height: 32px; }
+  .btn { min-height: 40px; }
+  #toast-container { left: 12px; right: 12px; top: 12px; }
 }

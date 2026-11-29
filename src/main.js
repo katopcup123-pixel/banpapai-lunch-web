@@ -49,6 +49,8 @@ const state = {
   items: [],
   relaxedWarning: false,
   busy: false,
+  academicYear: '2569',
+  historyAcademicYear: 'ทั้งหมด',
   stageAction: null, // 'pick' | 'save' | null
   speechText: '',
 };
@@ -142,6 +144,36 @@ function parseDocCodeOrder(docCode) {
   return [Number(m[2]), Number(m[1])];
 }
 
+function getDocAcademicYear(doc) {
+  return String(doc?.academic_year || doc?.year || state.config?.active_academic_year || '2569');
+}
+
+function getAcademicYears() {
+  const set = new Set((state.config?.academic_years || ['2569', '2570']).map(String));
+  if (state.config?.active_academic_year) set.add(String(state.config.active_academic_year));
+  for (const d of state.documents) set.add(getDocAcademicYear(d));
+  return Array.from(set).sort((a, b) => Number(a) - Number(b));
+}
+
+async function handleAddAcademicYear(rawVal, switchHistoryFilter = false) {
+  const yr = String(rawVal || '').trim();
+  if (!/^\d{4}$/.test(yr)) {
+    toast('กรุณากรอกปีการศึกษาเป็นตัวเลข 4 หลัก เช่น 2571');
+    return;
+  }
+  const years = getAcademicYears();
+  if (!years.includes(yr)) {
+    years.push(yr);
+    years.sort((a, b) => Number(a) - Number(b));
+    state.config = await store.saveConfig({ academic_years: years });
+    toast(`เพิ่มปีการศึกษา ${yr} เรียบร้อยแล้ว`);
+  } else {
+    toast(`มีปีการศึกษา ${yr} อยู่ในระบบแล้ว`);
+  }
+  if (switchHistoryFilter) state.historyAcademicYear = yr;
+  render();
+}
+
 function findDocByDate(day, month, year) {
   return state.documents.find(
     (d) => Number(d.day) === Number(day) && String(d.month) === String(month) && Number(d.year) === Number(year)
@@ -158,6 +190,7 @@ function selectCalendarDate(day, month = state.month, year = state.year) {
   if (existing) {
     state.docCode = existing.doc_code;
     state.period = Number(existing.period || 1);
+    state.academicYear = getDocAcademicYear(existing);
     state.students = Number(existing.students || 64);
     state.budgetPerStudent = parseNum(existing.budget_per_student || 27);
     state.menuName = existing.menu;
@@ -208,6 +241,7 @@ function buildCurrentPayload() {
     day: state.day,
     month: state.month,
     year: state.year,
+    academic_year: state.academicYear,
     period: state.period,
     doc_code: state.docCode,
     students: state.students,
@@ -247,7 +281,7 @@ async function handleSaveToArchive() {
     let driveDocxUrl = existing?.drive_docx_url || '';
 
     if (state.config?.gas_url) {
-      toast('เชฟกำลังพับเอกสารส่งเข้าหีบและ Google Drive...');
+      toast('กำลังบันทึกเอกสารเข้าคลังและ Google Drive...');
       const tpl = await loadTemplateBytes();
       const docxBytes = await generateDocxBytes(tpl, payload, state.config);
       const docxName = buildOutputFilename(payload.day, payload.month, payload.year, payload.doc_code, 'docx');
@@ -264,8 +298,8 @@ async function handleSaveToArchive() {
     await store.saveDocument({ ...existing, ...payload, drive_docx_url: driveDocxUrl });
     state.documents = await store.getDocuments();
     const periodCount = state.documents.filter((d) => Number(d.period || 1) === Number(payload.period)).length;
-    triggerStageAction('save', `เก็บ บค.${payload.docCode || payload.doc_code} ลงหีบเรียบร้อย! (งวด ${payload.period}: ${periodCount}/10 วัน)`);
-    toast(`เก็บ บค.${payload.doc_code} ลงหีบเอกสารแล้ว (งวด ${payload.period}: ${periodCount}/${PERIOD_TARGET_DAYS} วัน)`);
+    triggerStageAction('save', `บันทึก บค.${payload.doc_code} เข้าคลังเอกสารเรียบร้อย! (งวด ${payload.period}: ${periodCount}/10 วัน)`);
+    toast(`บันทึก บค.${payload.doc_code} เข้าคลังเอกสารแล้ว (งวด ${payload.period}: ${periodCount}/${PERIOD_TARGET_DAYS} วัน)`);
   } catch (err) {
     console.error(err);
     toast(`บันทึกไม่สำเร็จ: ${err.message}`);
@@ -294,8 +328,12 @@ async function handleDownloadTodayDocx() {
   }
 }
 
-async function handlePeriodAction(periodNum, action) {
-  const recs = state.documents.filter((d) => Number(d.period || 1) === Number(periodNum));
+async function handlePeriodAction(periodNum, action, academicYearFilter = null) {
+  const recs = state.documents.filter((d) => {
+    const periodMatch = Number(d.period || 1) === Number(periodNum);
+    const yearMatch = !academicYearFilter || academicYearFilter === 'ทั้งหมด' || getDocAcademicYear(d) === String(academicYearFilter);
+    return periodMatch && yearMatch;
+  });
   if (!recs.length) {
     toast(`ยังไม่มีเอกสารในงวดที่ ${periodNum}`);
     return;
@@ -332,12 +370,12 @@ function renderPinGate() {
     <div class="pin-overlay">
       <div class="pin-card">
         <div style="display:grid;place-items:center;margin-bottom:10px;">${VOXEL_GRASS_LOGO}</div>
-        <h2 style="margin:0 0 4px;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;">
-          ครัว${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}
+        <h2 style="margin:0 0 4px;font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:700;">
+          ระบบจัดเก็บเอกสารอาหารกลางวัน
         </h2>
-        <p style="margin:0;color:var(--ink-muted);font-size:13px;">ใส่รหัสผ่านเพื่อเข้าห้องครัวและจัดเก็บเอกสาร</p>
+        <p style="margin:0;color:var(--ink-muted);font-size:13px;">${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</p>
         <input id="pin-input" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autofocus />
-        <button id="pin-submit" class="btn btn-primary" style="width:100%;">เข้าสู่ห้องครัว →</button>
+        <button id="pin-submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบ →</button>
         <p style="margin:12px 0 0;font-size:12px;color:var(--ink-muted);">
           ครูผู้จัดทำ <span class="mono">1234</span> · ผู้อำนวยการ <span class="mono">0000</span>
         </p>
@@ -459,7 +497,7 @@ function renderWorkspaceContent() {
           <div class="basket-head">
             <div>
               <div class="basket-title">ตระกร้าวัตถุดิบวันนี้</div>
-              <div style="font-size:11.5px;color:var(--ink-muted);">${existingDoc ? 'เก็บลงหีบคลังแล้ว' : 'พร้อมเก็บลงหีบเอกสาร'}</div>
+              <div style="font-size:11.5px;color:var(--ink-muted);">${existingDoc ? 'บันทึกในคลังเอกสารแล้ว' : 'พร้อมบันทึกเข้าคลังเอกสาร'}</div>
             </div>
             <span class="doc-stamp ${existingDoc ? 'saved' : ''}">บค.${esc(state.docCode)}</span>
           </div>
@@ -470,7 +508,13 @@ function renderWorkspaceContent() {
             <span class="num" style="font-size:12.5px;font-weight:700;color:var(--grass-dark);white-space:nowrap;">฿${formatMoney(target, false)}</span>
           </div>
 
-          <div class="meta-grid">
+          <div class="meta-grid meta-grid-4">
+            <div class="field">
+              <label>ปีการศึกษา</label>
+              <select id="f-academic-year">
+                ${getAcademicYears().map((yr) => `<option value="${esc(yr)}" ${String(state.academicYear) === String(yr) ? 'selected' : ''}>${esc(yr)}</option>`).join('')}
+              </select>
+            </div>
             <div class="field"><label>เลข บค.</label><input id="f-doc-code" class="mono" value="${esc(state.docCode)}" /></div>
             <div class="field"><label>งวดที่</label><input id="f-period" class="num" type="number" min="1" value="${state.period}" /></div>
             <div class="field"><label>บาท/คน</label><input id="f-rate" class="num" type="number" step="1" value="${state.budgetPerStudent}" /></div>
@@ -527,7 +571,7 @@ function renderWorkspaceContent() {
 
           <div style="display:flex;flex-direction:column;gap:8px;">
             <button id="btn-save-archive" class="btn btn-primary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
-              ${ICONS.save(15)} ${state.busy ? 'กำลังเก็บลงหีบ...' : 'เก็บลงหีบเอกสาร & Drive'}
+              ${ICONS.save(15)} ${state.busy ? 'กำลังบันทึก...' : 'บันทึกเข้าคลังเอกสาร & Drive'}
             </button>
             <button id="btn-dl-docx" class="btn btn-secondary" style="width:100%;" ${state.busy ? 'disabled' : ''}>
               ${ICONS.download(15)} ดาวน์โหลด Word วันนี้ (.docx)
@@ -539,8 +583,12 @@ function renderWorkspaceContent() {
 }
 
 function renderHistoryContent() {
+  const academicYears = getAcademicYears();
+  const visibleDocs = state.documents.filter(
+    (d) => state.historyAcademicYear === 'ทั้งหมด' || getDocAcademicYear(d) === String(state.historyAcademicYear)
+  );
   const groups = new Map();
-  for (const d of state.documents) {
+  for (const d of visibleDocs) {
     const p = Number(d.period || 1);
     if (!groups.has(p)) groups.set(p, []);
     groups.get(p).push(d);
@@ -562,16 +610,36 @@ function renderHistoryContent() {
       <div class="workspace-bar">
         <div>
           <h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:21px;font-weight:700;">
-            หีบคลังหลักฐานเอกสารรายงวด${isDirector ? ' (ผู้อำนวยการ)' : ''}
+            คลังหลักฐานเอกสารรายงวด${isDirector ? ' (ผู้อำนวยการ)' : ''}
           </h2>
           <div style="font-size:12.5px;color:var(--ink-muted);">เรียงตามเลข บค. จากน้อยไปมาก แบ่งชุดละ 10 วันทำการ</div>
         </div>
-        <span class="doc-stamp saved">${state.documents.length} เอกสาร</span>
+        <span class="doc-stamp saved">${visibleDocs.length} เอกสาร</span>
+      </div>
+
+      <div class="academic-bar">
+        <div class="voxel-tabs">
+          <button class="vtab-btn ${state.historyAcademicYear === 'ทั้งหมด' ? 'active' : ''}" data-hist-year="ทั้งหมด">ทุกปีการศึกษา</button>
+          ${academicYears
+            .map(
+              (yr) =>
+                `<button class="vtab-btn ${String(state.historyAcademicYear) === String(yr) ? 'active' : ''}" data-hist-year="${esc(yr)}">ปีการศึกษา ${esc(yr)}</button>`
+            )
+            .join('')}
+        </div>
+        ${
+          !isDirector
+            ? `<div class="add-year-form">
+                <input id="hist-new-year" class="year-input mono" type="text" inputmode="numeric" maxlength="4" placeholder="เช่น 2571" />
+                <button id="btn-hist-add-year" class="btn btn-secondary btn-sm">+ เพิ่มปีการศึกษา</button>
+              </div>`
+            : ''
+        }
       </div>
 
       ${
         periods.length === 0
-          ? `<p style="color:var(--ink-muted);text-align:center;padding:36px;">ยังไม่มีเอกสารในหีบคลัง</p>`
+          ? `<p style="color:var(--ink-muted);text-align:center;padding:36px;">ยังไม่มีเอกสารในคลัง${state.historyAcademicYear !== 'ทั้งหมด' ? `สำหรับปีการศึกษา ${esc(state.historyAcademicYear)}` : ''}</p>`
           : periods
               .map((p) => {
                 const recs = groups.get(p);
@@ -588,10 +656,10 @@ function renderHistoryContent() {
                       <button class="btn btn-secondary btn-sm" data-hist-period-zip="${p}">${ICONS.archive(14)} แยกวัน (.zip)</button>
                     </div>
                   </div>
-                  <div style="overflow-x:auto;">
+                  <div class="table-scroll">
                     <table class="data-table">
                       <thead>
-                        <tr><th>เลข บค.</th><th>วันที่</th><th>รายการอาหาร</th><th class="num-col">นักเรียน</th><th class="num-col">ยอดเงิน</th><th>สถานะ</th><th>จัดการ</th></tr>
+                        <tr><th>เลข บค.</th><th>ปีการศึกษา</th><th>วันที่</th><th>รายการอาหาร</th><th class="num-col">นักเรียน</th><th class="num-col">ยอดเงิน</th><th>สถานะ</th><th>จัดการ</th></tr>
                       </thead>
                       <tbody>
                         ${recs
@@ -600,6 +668,7 @@ function renderHistoryContent() {
                             return `
                           <tr>
                             <td style="white-space:nowrap;"><span class="doc-stamp">บค.${esc(r.doc_code)}</span></td>
+                            <td style="white-space:nowrap;"><span class="mono">${esc(getDocAcademicYear(r))}</span></td>
                             <td style="white-space:nowrap;">${r.day} ${esc(r.month)} ${r.year}</td>
                             <td>
                               <div style="font-weight:600;">${esc(headline)}</div>
@@ -669,12 +738,31 @@ function renderLibraryContent() {
 
 function renderSettingsContent() {
   const c = state.config || {};
+  const academicYears = getAcademicYears();
+  const activeYear = String(c.active_academic_year || state.academicYear || '2569');
   return `
     <div class="voxel-body anim-view-enter">
       <div class="workspace-bar">
-        <h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:21px;font-weight:700;">ตั้งค่าโรงเรียน เจ้าหน้าที่ และ Google Drive</h2>
+        <h2 style="margin:0;font-family:'Chakra Petch',sans-serif;font-size:21px;font-weight:700;">ตั้งค่าโรงเรียน ปีการศึกษา และ Google Drive</h2>
         <button id="btn-save-settings" class="btn btn-primary btn-sm">${ICONS.save(14)} บันทึกการตั้งค่า</button>
       </div>
+
+      <div class="period-block">
+        <div style="font-family:'Chakra Petch',sans-serif;font-size:15px;font-weight:700;color:var(--wood-dark);margin-bottom:10px;">จัดการปีการศึกษา</div>
+        <div class="academic-bar" style="margin-bottom:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label for="s-active-year" style="font-size:12.5px;font-weight:600;color:var(--ink-sec);">ปีการศึกษาใช้งานปัจจุบัน:</label>
+            <select id="s-active-year" class="year-select">
+              ${academicYears.map((yr) => `<option value="${esc(yr)}" ${activeYear === String(yr) ? 'selected' : ''}>ปีการศึกษา ${esc(yr)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="add-year-form">
+            <input id="settings-new-year" class="year-input mono" type="text" inputmode="numeric" maxlength="4" placeholder="เช่น 2571" />
+            <button id="btn-settings-add-year" class="btn btn-secondary btn-sm">+ เพิ่มปีการศึกษา</button>
+          </div>
+        </div>
+      </div>
+
       <div class="period-block">
         <div class="form-grid">
           <div class="field"><label>ชื่อโรงเรียน</label><input id="s-school" value="${esc(c.school_name)}" /></div>
@@ -724,13 +812,16 @@ function render() {
         <header class="voxel-nav">
           <div class="voxel-brand">
             ${VOXEL_GRASS_LOGO}
-            <span>${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</span>
+            <div class="brand-stack">
+              <span class="brand-main">ระบบจัดเก็บเอกสารอาหารกลางวัน</span>
+              <span class="brand-sub">${esc(state.config?.school_name || 'โรงเรียนบ้านป่าไผ่')}</span>
+            </div>
           </div>
 
           <nav class="voxel-nav-links">
-            ${!isDirector ? `<button class="vnav-btn ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">${ICONS.fileText(15)} ทำอาหารวันนี้</button>` : ''}
+            ${!isDirector ? `<button class="vnav-btn ${currentView === 'workspace' ? 'active' : ''}" data-nav="workspace">${ICONS.fileText(15)} จัดทำเอกสาร</button>` : ''}
             <button class="vnav-btn ${currentView === 'history' ? 'active' : ''}" data-nav="history">
-              ${ICONS.folder(15)} หีบคลังเอกสาร <span class="vnav-badge">${state.documents.length}</span>
+              ${ICONS.folder(15)} คลังเอกสาร <span class="vnav-badge">${state.documents.length}</span>
             </button>
             ${!isDirector ? `<button class="vnav-btn ${currentView === 'library' ? 'active' : ''}" data-nav="library">${ICONS.tag(15)} ราคากลาง</button>` : ''}
             ${!isDirector ? `<button class="vnav-btn ${currentView === 'settings' ? 'active' : ''}" data-nav="settings">${ICONS.settings(15)} ตั้งค่า</button>` : ''}
@@ -846,6 +937,9 @@ function bindAppEvents() {
   document.getElementById('student-range')?.addEventListener('input', (e) => {
     onStudentsOrRateChange(Number(e.target.value), state.budgetPerStudent);
   });
+  document.getElementById('f-academic-year')?.addEventListener('change', (e) => {
+    state.academicYear = e.target.value;
+  });
   document.getElementById('f-doc-code')?.addEventListener('change', (e) => (state.docCode = e.target.value.trim()));
   document.getElementById('f-period')?.addEventListener('change', (e) => {
     state.period = Math.max(1, Number(e.target.value) || 1);
@@ -905,11 +999,26 @@ function bindAppEvents() {
   document.getElementById('btn-save-archive')?.addEventListener('click', handleSaveToArchive);
   document.getElementById('btn-dl-docx')?.addEventListener('click', handleDownloadTodayDocx);
 
+  document.querySelectorAll('[data-hist-year]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.historyAcademicYear = b.dataset.histYear;
+      render();
+    })
+  );
+  document.getElementById('btn-hist-add-year')?.addEventListener('click', () => {
+    const inp = document.getElementById('hist-new-year');
+    handleAddAcademicYear(inp?.value, true);
+  });
+  document.getElementById('btn-settings-add-year')?.addEventListener('click', () => {
+    const inp = document.getElementById('settings-new-year');
+    handleAddAcademicYear(inp?.value, false);
+  });
+
   document.querySelectorAll('[data-hist-period-merged]').forEach((b) =>
-    b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodMerged), 'merged-docx'))
+    b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodMerged), 'merged-docx', state.historyAcademicYear))
   );
   document.querySelectorAll('[data-hist-period-zip]').forEach((b) =>
-    b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodZip), 'zip'))
+    b.addEventListener('click', () => handlePeriodAction(Number(b.dataset.histPeriodZip), 'zip', state.historyAcademicYear))
   );
   document.querySelectorAll('[data-toggle-check]').forEach((b) =>
     b.addEventListener('click', async () => {
@@ -963,6 +1072,7 @@ function bindAppEvents() {
       inspector_chairman: document.getElementById('s-inspector').value.trim(),
       default_students: Math.min(75, Math.max(50, Number(document.getElementById('s-students').value) || 64)),
       default_budget_per_student: Math.round(parseNum(document.getElementById('s-budget').value)) || 27,
+      active_academic_year: document.getElementById('s-active-year')?.value || state.academicYear,
       gas_url: document.getElementById('s-gas-url').value.trim(),
     };
     const newTPin = document.getElementById('s-pin-teacher').value.trim();
@@ -973,6 +1083,7 @@ function bindAppEvents() {
     state.config = await store.saveConfig(patch);
     state.students = state.config.default_students;
     state.budgetPerStudent = state.config.default_budget_per_student;
+    state.academicYear = state.config.active_academic_year || state.academicYear;
     toast('บันทึกการตั้งค่าแล้ว');
     render();
   });
@@ -985,6 +1096,7 @@ async function init() {
   state.documents = await store.getDocuments();
   state.students = state.config.default_students || 64;
   state.budgetPerStudent = state.config.default_budget_per_student || 27;
+  state.academicYear = String(state.config.active_academic_year || '2569');
   state.day = TODAY_DAY;
   state.month = TODAY_MONTH;
   state.year = TODAY_YEAR_BE;

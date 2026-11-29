@@ -17,5 +17,7 @@ export const DEFAULT_CONFIG = {
   "director_pin_hash": "9af15b336e6a9619928537df30b2e6a2376569fcf9d7e773eccede65606529a0",
   "gas_url": "https://script.google.com/macros/s/AKfycbxBsXJm6JjNVkHhiKjnGONI01sNGO2uCCKulpHnt7oIn6X9krHtd1X2FMMw49hT55Wx/exec",
   "base_students": 62,
-  "default_year": 2570
+  "default_year": 2570,
+  "active_academic_year": "2569",
+  "academic_years": ["2569", "2570"]
 };

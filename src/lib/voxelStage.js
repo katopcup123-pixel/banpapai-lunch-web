@@ -109,7 +109,7 @@ export function renderVoxelHeroStage({
   const bubble =
     speechText ||
     (isSaved
-      ? `เก็บ บค.${docCode} ลงหีบแล้ว! พร้อมลุยวันถัดไป`
+      ? `จัดเก็บ บค.${docCode} เข้าคลังเอกสารแล้ว! พร้อมทำวันถัดไป`
       : hasMenu
         ? `กำลังหยิบวัตถุดิบ "${menuHeadline}" (${itemCount} อย่าง) ใส่ตระกร้า!`
         : 'วันนี้คุณจะทำเมนูอะไรดีครับ? คลิกเลือกเมนูด้านล่างได้เลย!');
@@ -121,23 +121,23 @@ export function renderVoxelHeroStage({
 
       <div class="voxel-hero-inner">
         <div class="voxel-hero-copy">
-          <div class="voxel-kicker">QUEST ประจำวันที่ ${day} ${month} ${year} · งวดที่ ${period}</div>
+          <div class="voxel-kicker">ประจำวันที่ ${day} ${month} ${year} · งวดที่ ${period}</div>
           <h1 class="voxel-title">
             วันนี้คุณจะทำ<br/>
             <span class="voxel-title-accent">เมนูอะไรดี?</span>
           </h1>
           <p class="voxel-desc">
-            เลือกเมนูอาหารด้านล่าง ให้เชฟบล็อกช่วยหยิบวัตถุดิบใส่ตระกร้า คำนวณงบ <strong>${students} คน</strong> (${targetBudget} บาทถ้วน) แล้วเก็บเอกสาร <strong>บค.${docCode}</strong> ลงหีบอัตโนมัติ
+            เลือกเมนูอาหารด้านล่าง ให้เชฟบล็อกช่วยหยิบวัตถุดิบใส่ตระกร้า คำนวณงบ <strong>${students} คน</strong> (${targetBudget} บาทถ้วน) แล้วจัดเก็บเอกสาร <strong>บค.${docCode}</strong> เข้าคลังอัตโนมัติ
           </p>
           <div class="voxel-hero-pills">
             <span class="quest-pill grass">นักเรียน ${students} คน</span>
             <span class="quest-pill cream">งบ ฿${targetBudget} ถ้วน</span>
-            <span class="quest-pill sky">หีบงวด ${period}: ${periodDocsCount}/10 วัน</span>
+            <span class="quest-pill sky">คลังงวด ${period}: ${periodDocsCount}/10 วัน</span>
           </div>
         </div>
 
         <!-- Interactive Voxel Game Stage over the 3D Voxel Kitchen -->
-        <div class="voxel-stage" aria-label="ฉากเกมเชฟหยิบอาหารใส่ตระกร้า">
+        <div class="voxel-stage" aria-label="ฉากเชฟหยิบอาหารใส่ตระกร้าและเก็บเอกสาร">
           <div class="chef-speech">${bubble}</div>
 
           <div class="flying-food f1" aria-hidden="true"></div>
@@ -158,9 +158,9 @@ export function renderVoxelHeroStage({
               <span class="actor-tag">ตระกร้า (${itemCount})</span>
             </div>
 
-            <div class="actor-chest ${isSaved ? 'is-saved' : ''}" title="หีบเก็บเอกสาร (${periodDocsCount}/10 วัน)">
+            <div class="actor-chest ${isSaved ? 'is-saved' : ''}" title="คลังเอกสาร (${periodDocsCount}/10 วัน)">
               ${VOXEL_CHEST_SVG}
-              <span class="actor-tag">หีบเอกสาร</span>
+              <span class="actor-tag">คลังเอกสาร</span>
             </div>
           </div>
         </div>
