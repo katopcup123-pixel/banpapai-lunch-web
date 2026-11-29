@@ -60,6 +60,12 @@ let lastRenderedView = null;
 let stageTimer = null;
 
 function ensureWallpaperCanvas() {
+  if (!wallpaperMounted) {
+    const bgUrl = new URL('./bg-voxel-world.jpg', window.location.href).href;
+    const heroUrl = new URL('./hero-voxel-kitchen.jpg', window.location.href).href;
+    document.documentElement.style.setProperty('--voxel-bg-url', `url("${bgUrl}")`);
+    document.documentElement.style.setProperty('--voxel-hero-url', `url("${heroUrl}")`);
+  }
   let canvas = document.getElementById('voxel-sky-canvas');
   if (!canvas) {
     canvas = document.createElement('canvas');

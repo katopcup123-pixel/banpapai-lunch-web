@@ -116,12 +116,8 @@ export function renderVoxelHeroStage({
 
   return `
     <section class="voxel-hero ${actionClass}" id="voxel-hero">
-      <!-- Sunny Sky + Drifting Pixel Clouds -->
-      <div class="voxel-sky-clouds" aria-hidden="true">
-        <div class="px-cloud c1"></div>
-        <div class="px-cloud c2"></div>
-        <div class="px-cloud c3"></div>
-      </div>
+      <div class="voxel-hero-bg" aria-hidden="true"></div>
+      <div class="voxel-hero-fade" aria-hidden="true"></div>
 
       <div class="voxel-hero-inner">
         <div class="voxel-hero-copy">
@@ -140,15 +136,13 @@ export function renderVoxelHeroStage({
           </div>
         </div>
 
-        <!-- Interactive Voxel Game Stage -->
+        <!-- Interactive Voxel Game Stage over the 3D Voxel Kitchen -->
         <div class="voxel-stage" aria-label="ฉากเกมเชฟหยิบอาหารใส่ตระกร้า">
           <div class="chef-speech">${bubble}</div>
 
-          <!-- Flying food blocks (animated when picking menu/ingredients) -->
           <div class="flying-food f1" aria-hidden="true"></div>
           <div class="flying-food f2" aria-hidden="true"></div>
           <div class="flying-food f3" aria-hidden="true"></div>
-          <!-- Flying document scroll (animated when saving to archive) -->
           <div class="flying-scroll" aria-hidden="true">บค.</div>
           <div class="xp-sparkle s1" aria-hidden="true">✦</div>
           <div class="xp-sparkle s2" aria-hidden="true">★</div>
@@ -169,13 +163,12 @@ export function renderVoxelHeroStage({
               <span class="actor-tag">หีบเอกสาร</span>
             </div>
           </div>
-
-          <!-- Voxel Grass & Dirt Ground Strip -->
-          <div class="voxel-ground" aria-hidden="true">
-            <div class="voxel-grass-top"></div>
-            <div class="voxel-dirt-base"></div>
-          </div>
         </div>
       </div>
+
+      <!-- Organic Blockfolio curved wave bottom edge -->
+      <svg class="hero-wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C360,72 980,4 1440,42 L1440,64 L0,64 Z" fill="#f9fafb"></path>
+      </svg>
     </section>`;
 }

@@ -1,29 +1,34 @@
-// Sunny voxel-sky ambient shader powered by `shaders/js` (WebGPU) with instant CSS sky fallback
+// Live 3D Voxel World Background powered by `/shaders` (`shaders/js` WebGPU)
+// Renders the sunlit 3D Minecraft voxel world via ImageTexture + volumetric Godrays + interactive FloatingParticles.
 export async function mountVoxelSky(canvasEl) {
   if (!canvasEl || typeof navigator === 'undefined' || !navigator.gpu) return null;
   try {
     const mod = await import('shaders/js');
     const createShader = mod.createShader || mod.default?.createShader;
     if (typeof createShader !== 'function') return null;
+    const bgUrl = new URL('./bg-voxel-world.jpg', window.location.href).href;
     return createShader(canvasEl, {
       components: [
         {
-          type: 'MeshGradient',
+          type: 'ImageTexture',
           props: {
-            colorA: '#a7d8ff',
-            colorB: '#f5e6d3',
-            colorSpace: 'oklab',
-            speed: 0.14,
+            url: bgUrl,
+            objectFit: 'cover',
           },
           children: [],
         },
         {
-          type: 'Aurora',
+          type: 'Godrays',
           props: {
-            colorA: '#ffffff',
-            colorB: '#bae6fd',
-            speed: 0.10,
-            opacity: 0.45,
+            opacity: 0.28,
+            blendMode: 'screen',
+          },
+          children: [],
+        },
+        {
+          type: 'FloatingParticles',
+          props: {
+            opacity: 0.48,
             blendMode: 'screen',
           },
           children: [],

@@ -30,7 +30,11 @@ html, body {
   font-size: 14px;
   line-height: 1.55;
   color: var(--ink);
-  background: linear-gradient(180deg, #9ad1ff 0%, #c8e7ff 38%, #edf6ff 78%, #f5e6d3 100%);
+  background-color: #a7d8ff;
+  background-image: var(--voxel-bg-url, linear-gradient(180deg, #9ad1ff 0%, #c8e7ff 45%, #f5e6d3 100%));
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -57,7 +61,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 ::-webkit-scrollbar-thumb { background: rgba(30, 36, 43, 0.16); border-radius: 999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(30, 36, 43, 0.30); }
 
-/* Sunny WebGPU Shader Sky Canvas */
+/* Sunny WebGPU Shader Sky Canvas (renders ImageTexture + Godrays + FloatingParticles) */
 .wallpaper-canvas {
   position: fixed;
   inset: 0;
@@ -65,27 +69,25 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 1;
 }
 
-/* Outer Floating Blockfolio Shell */
+/* Outer Floating Blockfolio Shell with generous framing so 3D voxel tree & hills show around edges */
 .voxel-shell {
   position: relative;
   z-index: 1;
-  max-width: 1380px;
-  margin: 22px auto 34px;
-  padding: 0 18px;
+  max-width: 1300px;
+  margin: 34px auto 44px;
+  padding: 0 24px;
 }
 
 .voxel-canvas {
-  background: rgba(249, 250, 251, 0.94);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-radius: 28px;
-  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: #f9fafb;
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 24px 60px rgba(34, 76, 122, 0.14),
-    0 6px 18px rgba(34, 76, 122, 0.06);
+    0 28px 70px rgba(20, 52, 92, 0.22),
+    0 8px 22px rgba(20, 52, 92, 0.10);
   overflow: hidden;
 }
 
@@ -174,13 +176,49 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 .drive-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grass); }
 
-/* 2. Sunny Voxel Chef Hero Stage */
+/* 2. Sunny 3D Voxel Kitchen Hero Banner (Exact Blockfolio style) */
 .voxel-hero {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #b8e1ff 0%, #ddf1ff 54%, #f5f9ff 100%);
-  border-bottom: 1px solid var(--line);
-  padding: 24px 28px 0;
+  background: #f9fafb;
+  padding: 28px 32px 48px;
+  min-height: 290px;
+}
+
+.voxel-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: var(--voxel-hero-url);
+  background-position: right center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.voxel-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #f9fafb 0%,
+    rgba(249, 250, 251, 0.95) 28%,
+    rgba(249, 250, 251, 0.52) 48%,
+    rgba(249, 250, 251, 0.06) 70%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.hero-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 44px;
+  z-index: 4;
+  pointer-events: none;
+  display: block;
 }
 
 .voxel-sky-clouds {
